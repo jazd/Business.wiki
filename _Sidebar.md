@@ -1,0 +1,6 @@
+* [[Introduction]]
+ * [[Why Another SQL Schema?|Introduction#user-content-why-another-sql-schema]]
+ * [[Why CRUD free?|Introduction#user-content-why-crud-free]]
+ * [[Why Stored Procedures?|Introduction#user-content-why-stored-procedures-for-inserts]]
+ * [[Why Views|Introduction#user-content-why-use-views]]
+* [[Concepts]]
