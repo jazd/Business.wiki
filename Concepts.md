@@ -16,3 +16,15 @@ To solve these issues
 * Actual names are stored in another table to facilitate searches.
 * That table is transaction based. Meaning that the individual person or entities ID is not unique in the table.
 * Every change to an individual person or entity is recorded as a new transaction in the Individual table.
+
+# Lists
+
+Individuals
+
+* Get put on lists
+* Get taken off of specific lists
+* Need to be removed from all lists, even new ones they are included in after global removal
+
+1. These events happen over time
+1. Individuals may need to stay on lists as inactive members
+1. Global removal from all lists should not effect individual list membership or active status.  For example, for an individual on several lists, some as inactive members, when this individual is made inactive for all lists and then is later activated again, those previous membership states need to be preserved.
