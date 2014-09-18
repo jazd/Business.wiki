@@ -1,0 +1,18 @@
+# People and legal entities
+
+People
+
+* Change their names over time
+* Are born and have birthdays
+* Do eventually die
+
+1. These change events happen at specific times and places.
+1. Just having a first, middle and last name fields may not be good enough.  In the case that every person does have a unique id, then updating those fields looses history.
+1. Names are actually complicated.  A standard way to store and compose them is needed that does not complicate searches.
+1. If a table needs a field to link to an actual person, then it is possible that that same field also needs the ability to link to legal entity.
+
+To solve these issues
+* People and legal entities are combined into a single table.
+* Actual names are stored in another table to facilitate searches.
+* That table is transaction based. Meaning that the individual person or entities ID is not unique in the table.
+* Every change to an individual person or entity is recorded as a new transaction in the Individual table.
