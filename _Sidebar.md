@@ -5,3 +5,5 @@
  * [[Why Stored Procedures?|Introduction#user-content-why-stored-procedures-for-inserts]]
  * [[Why Views|Introduction#user-content-why-use-views]]
 * [[Concepts]]
+ * [[People and legal entities|Concepts#people-and-legal-entities]]
+ * [[Lists|Concepts#lists]]
