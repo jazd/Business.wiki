@@ -1,3 +1,4 @@
+* [[Home]]
 * [[Introduction]]
  * [[Why Another SQL Schema?|Introduction#user-content-why-another-sql-schema]]
  * [[Why CRUD free?|Introduction#user-content-why-crud-free]]
