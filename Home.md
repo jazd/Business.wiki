@@ -1,3 +1,3 @@
-Welcome to the Business wiki!
+Welcome to the Business Documentation wiki!
 
-Why another SQL database schema?
+[[Introduction]]
