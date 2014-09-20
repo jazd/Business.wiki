@@ -1,4 +1,5 @@
 # SQL
+ * SQL words in all capitals.
  * Actual Table names, functions and views begin with a capital letter
  * Table Aliases begin with a lower case letter
  * Field names begin with a lower case letter 
