@@ -3,7 +3,7 @@
 **The goal**
 
 * Provide schema create statements, views and procedures for all major Database Server.
-* Provide sample access code in all major programming languages
+* Provide sample access code in all major programming languages.
 
 During the Alpha stage the focus will be on [PostgreSQL](http://www.postgresql.org) and [Mono C#](http://www.mono-project.com).
 
