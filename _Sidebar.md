@@ -7,3 +7,4 @@
 * [[Concepts]]
  * [[People and legal entities|Concepts#people-and-legal-entities]]
  * [[Lists|Concepts#lists]]
+ * [[Attributes|Concepts#user-content-e-mails-urls-address-etc]]
