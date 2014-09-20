@@ -5,11 +5,11 @@
 * Provide schema create statements, views and procedures for all major Database Server.
 * Provide sample access code in all major programming languages
 
-During the Alpha stage the focus will be on PostgreSQL and Mono C#.
+During the Alpha stage the focus will be on [PostgreSQL](http://www.postgresql.org) and [Mono C#](http://www.mono-project.com).
 
-The SQLFairy project will provide the translations from the XML schema specification to the target SQL Server.
+The [SQLFairy](http://sqlfairy.sourceforge.net) project will provide the translations from the XML schema specification to the target SQL Server.
 
-Views and especially procedures will require some custom work.  The idea is to keep the custom work to a minimum.  DBFit Unit Testing will be used to help ensure the server specific views and procedures work across all supported database servers.
+Views and especially procedures will require some custom work.  The idea is to keep the custom work to a minimum.  [DBFit](http://dbfit.github.io/dbfit) Unit Testing will be used to help ensure the server specific views and procedures work across all supported database servers.
 
 # People and legal entities
 
