@@ -8,3 +8,4 @@
  * Absolutely minimum WHERE clauses
  * Temporary variables use _ between words, everything else is CamelCase or camelCase.
    * ```goesBy_id := (SELECT GetGiven(inGoesBy));```
+ * Never use non-descriptive Table aliases
