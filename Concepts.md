@@ -7,6 +7,8 @@
 
 During the Alpha stage the focus will be on [PostgreSQL](http://www.postgresql.org) and [Mono C#](http://www.mono-project.com).
 
+Other database servers that will be supported in the future include [NuoDB](http://www.nuodb.com), [DB2](http://www.ibm.com/software/data/db2) and [MySQL](http://www.mysql.com).  Future language support includes Go, C++, Python, and PHP. Donations will gladly be accepted to move the time-table up on any of these, or to add to the list :smile:.
+
 The [SQLFairy](http://sqlfairy.sourceforge.net) project will provide the translations from the XML schema specification to the target SQL Server.
 
 Views and especially procedures will require some custom work.  The idea is to keep the custom work to a minimum.  [DBFit](http://dbfit.github.io/dbfit) Unit Testing will be used to help ensure the server specific views and procedures work across all supported database servers.
