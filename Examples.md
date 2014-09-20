@@ -38,9 +38,32 @@ ORDER BY id, nameChange;
 
 Notice that all the name change for Individual 14, Candy Fish, have been preserved.
 
-Tables used in People View ![People View Tables](https://github.com/jazd/Business/blob/master/diagrams/individual.png)
-
 ## Entities
+Entity View
+
+```sql
+SELECT *
+FROM Entities
+WHERE individual = 10;
+```
+ individual | entity | goesby |                 name                  |       formed        | dissolved |          aged           |          created           
+------------|--------|--------|---------------------------------------|---------------------|-----------|-------------------------|----------------------------
+         10 |      1 | IBM    | International Business Machines, Inc. | 1911-06-16 00:00:00 |           | 103 years 3 mons 3 days | 2014-09-19 20:22:24.471168
+
+Actual Individual table record.
+
+```sql
+SELECT id, entity, goesBy, birth
+FROM Individual
+WHERE id = 10;
+```
+
+ id | entity | goesby |        birth        
+----|--------|--------|---------------------
+ 10 |      1 | 100000 | 1911-06-16 00:00:00
+
+Tables used in People and Entities Views ![People View Tables](https://github.com/jazd/Business/blob/master/diagrams/individual.png)
+
 # E-mail
 # URLs
 # Addresses
