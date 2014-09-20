@@ -42,13 +42,14 @@ Notice that all the name change for Individual 14, Candy Fish, have been preserv
 Entity View
 
 ```sql
-SELECT *
+SELECT individual, entity, name, goesBy, formed, aged
 FROM Entities
 WHERE individual = 10;
 ```
- individual | entity | goesby |                 name                  |       formed        | dissolved |          aged           |          created           
-------------|--------|--------|---------------------------------------|---------------------|-----------|-------------------------|----------------------------
-         10 |      1 | IBM    | International Business Machines, Inc. | 1911-06-16 00:00:00 |           | 103 years 3 mons 3 days | 2014-09-19 20:22:24.471168
+
+ individual | entity |                 name                  | goesby |       formed        |          aged           
+------------|--------|---------------------------------------|--------|---------------------|-------------------------
+         10 |      1 | International Business Machines, Inc. | IBM    | 1911-06-16 00:00:00 | 103 years 3 mons 3 days
 
 Actual Individual table record.
 
