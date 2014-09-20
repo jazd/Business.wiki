@@ -38,6 +38,8 @@ ORDER BY id, nameChange;
 
 Notice that all the name changes over time for Individual 14, Candy Fish, have been preserved.  No UPDATEs to any records needed.
 
+![People View Tables](jazd/Business/diagrams/individual.png)
+
 ## Entities
 # E-mail
 # URLs
