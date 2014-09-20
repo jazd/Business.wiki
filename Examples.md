@@ -36,7 +36,7 @@ ORDER BY id, nameChange;
  14 |   14 |        |     28 | 1942-08-27 00:00:00 |                     | 2008-10-23 00:00:00
  16 |   16 |    140 |     30 | 1920-10-08 00:00:00 |                     | 1986-02-11 00:00:00
 
-Notice that all the name change for Individual 14, Candy Fish, have been preserved.
+Notice that all the name changes for Individual 14, Candy Fish, have been preserved.
 
 ## Entities
 Entity View
