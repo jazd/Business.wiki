@@ -28,3 +28,18 @@ Individuals
 1. These events happen over time
 1. Individuals may need to stay on lists as inactive members
 1. Global removal from all lists should not effect individual list membership or active status.  For example, for an individual on several lists, some as inactive members, when this individual is made inactive for all lists and then is later activated again, those previous membership states need to be preserved.
+
+To solve these issues
+
+* A transaction style subscribe and un-subscribe table
+* Subscription to a NULL list name, un-subscribes the individual from all lists
+* Only the latest subscription transaction is considered for each list
+
+# E-mails, URLs, Address etc.
+E-mails, URLs, Address and other Individual attributes.
+
+1. These values change over time.
+1. Individuals may have none or many of any particular type.
+1. Individuals may share these attributes with each other.
+
+These and other individual attributes are stored in their own tables and linked to individuals using a transaction based linking table.  There is not limit to the number of attributes any individual can have.  Each attribute change is recorded and saved in history.
