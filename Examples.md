@@ -36,9 +36,9 @@ ORDER BY id, nameChange;
  14 |   14 |        |     28 | 1942-08-27 00:00:00 |                     | 2008-10-23 00:00:00
  16 |   16 |    140 |     30 | 1920-10-08 00:00:00 |                     | 1986-02-11 00:00:00
 
-Notice that all the name changes over time for Individual 14, Candy Fish, have been preserved.  No UPDATEs to any records needed.
+Notice that all the name change for Individual 14, Candy Fish, have been preserved.
 
-![People View Tables](jazd/Business/diagrams/individual.png)
+Tables used in People View ![People View Tables](https://github.com/jazd/Business/blob/master/diagrams/individual.png)
 
 ## Entities
 # E-mail
