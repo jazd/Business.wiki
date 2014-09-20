@@ -1,6 +1,19 @@
+# Database Servers
+
+**The goal**
+
+* Provide schema create statements, views and procedures for all major Database Server.
+* Provide sample access code in all major programming languages
+
+During the Alpha stage the focus will be on PostgreSQL and Mono C#.
+
+The SQLFairy project will provide the translations from the XML schema specification to the target SQL Server.
+
+Views and especially procedures will require some custom work.  The idea is to keep the custom work to a minimum.  DBFit Unit Testing will be used to help ensure the server specific views and procedures work across all supported database servers.
+
 # People and legal entities
 
-People
+**People**
 
 * Change their names over time
 * Are born and have birthdays
@@ -11,7 +24,7 @@ People
 1. Names are actually complicated.  A standard way to store and compose them is needed that does not complicate searches.
 1. If a table needs a field to link to an actual person, then it is possible that that same field also needs the ability to link to legal entity.
 
-To solve these issues
+**To solve these issues**
 * People and legal entities are combined into a single table.
 * Actual names are stored in another table to facilitate searches.
 * That table is transaction based. Meaning that the individual person or entities ID is not unique in the table.
@@ -19,7 +32,7 @@ To solve these issues
 
 # Lists
 
-Individuals
+**Individuals**
 
 * Get put on lists
 * Get taken off of specific lists
@@ -29,7 +42,7 @@ Individuals
 1. Individuals may need to stay on lists as inactive members
 1. Global removal from all lists should not effect individual list membership or active status.  For example, for an individual on several lists, some as inactive members, when this individual is made inactive for all lists and then is later activated again, those previous membership states need to be preserved.
 
-To solve these issues
+**To solve these issues**
 
 * A transaction style subscribe and un-subscribe table
 * Subscription to a NULL list name, un-subscribes the individual from all lists
