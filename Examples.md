@@ -68,3 +68,4 @@ Tables used in People and Entities Views ![People View Tables](https://github.co
 # E-mail
 # URLs
 # Addresses
+# Web Sessions
