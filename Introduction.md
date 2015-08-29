@@ -7,12 +7,12 @@ Creating a highly [normalized](http://en.wikipedia.org/wiki/Database_normalizati
 Schemata that implement the [Create, Read, Update and Delete](http://en.wikipedia.org/wiki/Create,_read,_update_and_delete) pattern for record access and management often loose correct information or any history of past changes. With a NoCRUD implementation, changes can be made by adding new records instead of editing/over-writing previous information.
 
 # Why [Stored Procedures](http://en.wikipedia.org/wiki/Stored_procedure) for inserts?
-A screamingly simple insert may:
-* Have already been done
-* Need to check for duplicates
-* Span many tables
+A extremely simple insert may need to:
+* Check for a previously assigned unique id
+* Check for duplicates
+* Retrieve and use data from more than one other table
 
-To save many programming steps while accessing the database, this schema is designed to act like all data already exists. So instead of doing an INSERT, a Get procedure will return the ID field of the data to be found/inserted.  Inside the procedure, if the data does not actually exist yet, then it is inserted before the ID field for the record is returned.  The procedure for inserting or retrieving data IDs is the same.
+To save programming steps while accessing the database, this schema is designed to act like all data already exists. So instead of doing an INSERT, a Get procedure will return the ID field of the data to be found/inserted.  Inside the procedure, if the data does not actually exist yet, then it is inserted before the ID field for the record is returned.  The procedure for inserting or retrieving data IDs is the same.
 
 # Why use [Views](<http://en.wikipedia.org/wiki/View_(SQL)>)
 The hardest things to do in highly normalized databases is remembering and correctly using all the complicated table relationships and business rules.  A [view](<http://en.wikipedia.org/wiki/View_(SQL)>) gives a table like object to do queries against. [Views](<http://en.wikipedia.org/wiki/View_(SQL)>) also give the accessing programs a relatively static interface to the database, allowing more freedom to make significant schema changes without triggering changes in those applications.
