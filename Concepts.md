@@ -22,9 +22,10 @@ Views and especially procedures will require some custom work.  The idea is to k
 * Do eventually die
 
 1. These change events happen at specific times and places.
-1. Just having a first, middle and last name fields may not be good enough.  In the case that every person does have a unique id, then updating those fields looses history.
-1. Names are actually complicated.  A standard way to store and compose them is needed that does not complicate searches.
-1. If a table needs a field to link to an actual person, then it is possible that that same field also needs the ability to link to legal entity.
+1. Just having a first, middle and last name field may not be good enough.
+1. Name changes need to be made without loosing history.
+1. Names are actually complicated.  A standard way to store and compose them without complicating searches.
+1. If a table needs a field to link to an actual person, then it is possible that that same field needs the to link to legal entities.
 
 **To solve these issues**
 * People and legal entities are combined into a single table.
