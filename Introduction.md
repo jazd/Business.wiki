@@ -4,7 +4,7 @@ Many database schema designs are not [normalized](http://en.wikipedia.org/wiki/D
 Creating a highly [normalized](http://en.wikipedia.org/wiki/Database_normalization) schema is not a simple task since complicated views and procedures must be created to make the database usable.
 
 # Why [CRUD](http://en.wikipedia.org/wiki/Create,_read,_update_and_delete) free?
-Databases that use the [Create, Read, Update and Delete](http://en.wikipedia.org/wiki/Create,_read,_update_and_delete) pattern for records often loose correct information and any history of the change. When a field needs to be update, a new record is inserted instead.
+Schemata that implement the [Create, Read, Update and Delete](http://en.wikipedia.org/wiki/Create,_read,_update_and_delete) pattern for record access and management often loose correct information or any history of past changes. With a NoCRUD implementation, changes can be made by adding new records instead of editing/over-writing previous information.
 
 # Why [Stored Procedures](http://en.wikipedia.org/wiki/Stored_procedure) for inserts?
 A screamingly simple insert may:
