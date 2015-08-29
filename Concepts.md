@@ -39,11 +39,11 @@ Views and especially procedures will require some custom work.  The idea is to k
 
 * Get put on lists
 * Get taken off of specific lists
-* Need to be removed from all lists, even new ones they are included in after global removal
+* Need to be removed from all lists, even new ones they are added to after global removal
 
 1. These events happen over time
 1. Individuals may need to stay on lists as inactive members
-1. Global removal from all lists should not effect individual list membership or active status.  For example, for an individual on several lists, some as inactive members, when this individual is made inactive for all lists and then is later activated again, those previous membership states need to be preserved.
+1. Global removal from all lists should not effect individual list membership or active status.  For example, for an individual may be on several lists, some as inactive members. When this individual is made inactive for all lists and then is later activated again, those previous membership states need to be preserved.
 
 **To solve these issues**
 
@@ -56,6 +56,6 @@ E-mails, URLs, Address and other Individual attributes.
 
 1. These values change over time.
 1. Individuals may have none or many of any particular type.
-1. Individuals may share these attributes with each other.
+1. Individuals may share these attributes with others.
 
-These and other individual attributes are stored in their own tables and linked to individuals using a transaction based linking table.  There is not limit to the number of attributes any individual can have.  Each attribute change is recorded and saved in history.
+These and other individual attributes are stored in their own tables and linked to individuals using a transaction based linking table.  There is no limit to the number of attributes any individual can have.  Each attribute state change is saved for history.
