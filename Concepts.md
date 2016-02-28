@@ -25,7 +25,7 @@ Views and especially procedures will require some custom work.  The idea is to k
 1. Just having a first, middle and last name field may not be good enough.
 1. Name changes need to be made without loosing history.
 1. Names are actually complicated.  A standard way to store and compose them without complicating searches.
-1. If a table needs a field to link to an actual person, then it is possible that that same field needs the to link to legal entities.
+1. If a table needs a field to link to an actual person, then it is possible that that same field needs to link to legal entities also.
 
 **To solve these issues**
 * People and legal entities are combined into a single table.
@@ -43,7 +43,7 @@ Views and especially procedures will require some custom work.  The idea is to k
 
 1. These events happen over time
 1. Individuals may need to stay on lists as inactive members
-1. Global removal from all lists should not effect individual list membership or active status.  For example, for an individual may be on several lists, some as inactive members. When this individual is made inactive for all lists and then is later activated again, those previous membership states need to be preserved.
+1. Global removal from all lists should not effect individual list membership or active status.  For example, an individual may be on several lists, some as inactive members. When this individual is made inactive for all lists and then is later activated again, those previous membership states need to be preserved.
 
 **To solve these issues**
 
