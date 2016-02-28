@@ -7,7 +7,7 @@ Creating a highly [normalized](http://en.wikipedia.org/wiki/Database_normalizati
 Schemata that implement the [Create, Read, Update and Delete](http://en.wikipedia.org/wiki/Create,_read,_update_and_delete) pattern for record access and management often loose correct information or any history of past changes. With a NoCRUD implementation, changes can be made by adding new records instead of editing/over-writing previous information.
 
 # Why [Stored Procedures](http://en.wikipedia.org/wiki/Stored_procedure) for inserts?
-A extremely simple insert may need to:
+An extremely simple insert may need to:
 * Check for a previously assigned unique id
 * Check for duplicates
 * Retrieve and use data from more than one other table
