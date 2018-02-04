@@ -10,12 +10,13 @@ SELECT fullname, goesBy, birthday, in_days, death
 FROM People
 WHERE individual IN (3, 14, 16);
 ```
-
+```
           fullname           | goesby |  birthday  | in_days |        death        
 -----------------------------|--------|------------|---------|---------------------
  Stephen Arthur Jazdzewski   | Steve  | 2014-11-22 |      64 | 
  Candace Lauren Fish         | Candy  | 2015-8-27  |     342 | 2008-10-23 00:00:00
  Franklin Patrick Herbert Jr | Frank  | 2014-10-8  |      19 | 1986-02-11 00:00:00
+```
 
 Actual Individual table records.
 
