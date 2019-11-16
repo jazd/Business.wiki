@@ -21,21 +21,23 @@ WHERE individual IN (3, 14, 16);
 Actual Individual table records.
 
 ```sql
-SELECT id, name, suffix, goesBy, birth, nameChange, death
+SELECT id, name, suffix, goesBy,
+ DATE(birth) AS birth, DATE(nameChange) AS nameChange,
+ DATE(death) AS death
 FROM Individual
 WHERE id IN (3, 14, 16)
 ORDER BY id, nameChange;
 ```
 
- id | name | suffix | goesby |        birth        |     namechange      |        death        
-----|------|--------|--------|---------------------|---------------------|---------------------
-  3 |    1 |        |     22 | 1963-11-22 00:00:00 |                     | 
- 14 |   11 |        |        | 1942-08-27 00:00:00 | 1953-01-01 00:00:00 | 
- 14 |   11 |        |     28 | 1942-08-27 00:00:00 | 1961-01-01 00:00:00 | 
- 14 |   12 |        |     28 | 1942-08-27 00:00:00 | 1978-01-01 00:00:00 | 
- 14 |   13 |        |     28 | 1942-08-27 00:00:00 | 1985-01-01 00:00:00 | 
- 14 |   14 |        |     28 | 1942-08-27 00:00:00 |                     | 2008-10-23 00:00:00
- 16 |   16 |    140 |     30 | 1920-10-08 00:00:00 |                     | 1986-02-11 00:00:00
+ id | name | suffix | goesby |    birth   | namechange |  death     
+----|------|--------|--------|------------|------------|------------
+  3 |    1 |        |     22 | 1963-11-22 |            | 
+ 14 |   11 |        |        | 1942-08-27 | 1953-01-01 | 
+ 14 |   11 |        |     28 | 1942-08-27 | 1961-01-01 | 
+ 14 |   12 |        |     28 | 1942-08-27 | 1978-01-01 | 
+ 14 |   13 |        |     28 | 1942-08-27 | 1985-01-01 | 
+ 14 |   14 |        |     28 | 1942-08-27 |            | 2008-10-23 
+ 16 |   16 |    140 |     30 | 1920-10-08 |            | 1986-02-11 
 
 Notice that all the name changes for Individual 14, Candy Fish, have been preserved.
 
@@ -43,26 +45,26 @@ Notice that all the name changes for Individual 14, Candy Fish, have been preser
 Entity View
 
 ```sql
-SELECT individual, entity, name, goesBy, formed, aged
+SELECT individual, entity, name, goesBy, DATE(formed) AS formed, aged
 FROM Entities
 WHERE individual = 10;
 ```
 
- individual | entity |                 name                  | goesby |       formed        |          aged           
-------------|--------|---------------------------------------|--------|---------------------|-------------------------
-         10 |      1 | International Business Machines, Inc. | IBM    | 1911-06-16 00:00:00 | 103 years 3 mons 3 days
+ individual | entity |                 name                  | goesby |   formed   |          aged           
+------------|--------|---------------------------------------|--------|------------|-------------------------
+         10 |      1 | International Business Machines, Inc. | IBM    | 1911-06-16 | 103 years 3 mons 3 days
 
 Actual Individual table record.
 
 ```sql
-SELECT id, entity, goesBy, birth
+SELECT id, entity, goesBy, DATE(birth) AS birth
 FROM Individual
 WHERE id = 10;
 ```
 
- id | entity | goesby |        birth        
-----|--------|--------|---------------------
- 10 |      1 | 100000 | 1911-06-16 00:00:00
+ id | entity | goesby |   birth    
+----|--------|--------|------------
+ 10 |      1 | 100000 | 1911-06-16 
 
 Tables used in People and Entities Views ![People View Tables](https://github.com/jazd/Business/blob/master/diagrams/individual.png)
 
