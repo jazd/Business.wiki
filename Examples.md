@@ -66,9 +66,36 @@ WHERE id = 10;
 ----|--------|--------|------------
  10 |      1 | 100000 | 1911-06-16 
 
-Tables used in People and Entities Views ![People View Tables](https://github.com/jazd/Business/blob/master/diagrams/individual.png)
+Tables used in People and Entities VIEWs ![People VIEW Tables](https://github.com/jazd/Business/blob/master/diagrams/individual.png)
 
 # E-mail
+
+Tables used for Individual emails ![Individual Email Tables](https://github.com/jazd/Business/blob/master/diagrams/individual_email.png)
+
 # URLs
+
+Tables used for Individual paths and URLs ![Individual Path Tables](https://github.com/jazd/Business/blob/master/diagrams/individual_path.png)
+
 # Addresses
+
+Tables used for Addresses VIEW ![Addresses VIEW Tables](https://github.com/jazd/Business/blob/master/diagrams/addresses.png)
+
+# Phones
+
+Tables used for Phones VIEW ![Phones VIEW Tables](https://github.com/jazd/Business/blob/master/diagrams/phones.png)
+
+# List
+
+Tables used for List VIEW  ![List VIEW Tables](https://github.com/jazd/Business/blob/master/diagrams/lists.png)
+
+# Period
+
+Tables used for Period VIEW ![List VIEW Tables](https://github.com/jazd/Business/blob/master/diagrams/events.png)
+
+# Parts
+
+Tables used for Parts VIEW ![List VIEW Tables](https://github.com/jazd/Business/blob/master/diagrams/assemblies.png)
+
 # Web Sessions
+
+Tables used to recored Wed sessions  ![Web Sessions Tables](https://github.com/jazd/Business/blob/master/diagrams/web_session.png)
