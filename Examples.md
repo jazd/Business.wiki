@@ -272,7 +272,80 @@ Tables used for IndividualURL and URL VIEWs ![Individual Path Tables](https://gi
 
 # Addresses
 
+Addresses are made up of several tables.
+
 Tables used for Addresses VIEW ![Addresses VIEW Tables](https://github.com/jazd/Business/blob/master/diagrams/addresses.png)
+
+## Country
+
+
+| id | name  | code | idd | ndd |
+|----|-------|------|-----|-----|
+|  1 | 50000 | USA  | 011 | 1   |
+
+Code is the Long ISO Country code.
+
+The International Dialing Prefix (idd) National Direct Dailing (ndd) fileds are used for composing the numbers actually to dial when calling a phone number in another country.
+
+
+## Postal
+
+| id  | country | code  | state | stateabbreviation | county | city  |
+|-----|---------|-------|-------|-------------------|--------|-------|
+| 110 |       1 | 10504 | 60018 |             60017 |  61054 | 61056 |
+| 111 |       1 | 20500 | 61055 |             60027 |  61055 | 60026 |
+
+De-normalized view of the Postal records
+
+```sql
+SELECT Postal.id AS postal,
+ State.value AS stateFullName,
+ City.value AS city,
+ StateAbbreviation.value AS state,
+ Postal.code AS zipCode,
+ Country.code AS countryCode
+FROM Postal
+JOIN Word AS State ON State.id = Postal.state
+ AND State.culture = 1033
+JOIN Word AS StateAbbreviation ON StateAbbreviation.id = Postal.stateabbreviation
+JOIN Word AS City ON City.id = Postal.city
+ AND City.culture = 1033
+JOIN Country ON Country.id = Postal.country
+WHERE Postal.id IN (110,111)
+;
+```
+
+| postal |    statefullname     |    city    | state | zipcode | countrycode |
+|--------|----------------------|------------|-------|---------|-------------|
+|    111 | District of Columbia | Washington | DC    | 20500   | USA         |
+|    110 | New York             | Armonk     | NY    | 10504   | USA         |
+
+
+## Address
+
+An address record consists of an address line, postal id and a postal plus 4.  Technically for addresses in the USA, only a postal and plus4 is needed for any street address.
+
+```sql
+SELECT id, line1, postal, postalPlus FROM Address WHERE id in (1,2);
+```
+
+| id |            line1            | postal | postalplus |
+|----|-----------------------------|--------|------------|
+|  1 | 1 New Orchard Road          |    110 | 1716       |
+|  2 | 1600 Pennsylvania Avenue NW |    111 | 0005       |
+
+Using the Addresses VIEW
+
+```sql
+SELECT address, line1, city, state, zipcode, countryCode
+FROM Addresses WHERE address IN (1,2);
+```
+
+| address |            line1            |    city    | state |  zipcode   | countrycode |
+|---------|-----------------------------|------------|-------|------------|-------------|
+|       1 | 1 New Orchard Road          | Armonk     | NY    | 10504-1716 | USA         |
+|       2 | 1600 Pennsylvania Avenue NW | Washington | DC    | 20500-0005 | USA         |
+
 
 # Phones
 
