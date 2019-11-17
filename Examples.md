@@ -154,7 +154,6 @@ SELECT SetIndividualEmail (10,
  GetEmail('Support@IBM.com'),
  NULL
 ) FROM DUAL;
-
 ```
 
 The new Email table entry
@@ -162,8 +161,7 @@ The new Email table entry
 ``` sql
 SELECT id, username, plus, host
 FROM Email
-WHERE Email.id = GetEmail('Support@IBM.com')
-;
+WHERE Email.id = GetEmail('Support@IBM.com');
 ```
 
    id    | username | plus |  host   
@@ -177,8 +175,7 @@ type NULL
 SELECT individual, type, email, stop
 FROM IndividualEmail
 WHERE individual = 10
- AND type IS NULL
-;
+ AND type IS NULL;
 ```
 
 | individual | type |  email  | stop |
@@ -192,7 +189,7 @@ SELECT IndividualEmail.individual, EmailAddress.value
 FROM IndividualEmail
 JOIN Email ON Email.id = IndividualEmail.email
 JOIN EmailAddress ON EmailAddress.email = Email.id
-WHERE UPPER(Email.host) = UPPER('IBM.com')
+WHERE UPPER(Email.host) = UPPER('IBM.com');
 ```
 
 | individual |      value      |
@@ -259,8 +256,7 @@ Use this file path in an application query
 SELECT '/var/app' || file AS filePath
 FROM Path
 JOIN File ON File.path = Path.id
-WHERE Path.get = 'myFile.txt'
-;
+WHERE Path.get = 'myFile.txt';
 ```
 
 |            filepath             |
