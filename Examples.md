@@ -79,12 +79,14 @@ To change Individual 10's name to 'International Business Machines Corporation'
 
 Mark the current entry for Id 10 as changed.
 ```sql
-UPDATE Individual SET namechange = DATE(NOW()) WHERE id = 10 AND namechange IS NULL AND death IS NULL;
+UPDATE Individual SET namechange = DATE(NOW())
+WHERE id = 10 AND namechange IS NULL AND death IS NULL;
 ```
 Insert a new entry for Id 10.
 ``` sql
 INSERT INTO Individual (id, entity, goesBy, birth)
-SELECT 10, GetEntityName('International Business Machines Corporation'),
+SELECT 10,
+ GetEntityName('International Business Machines Corporation'),
  Individual.goesBy,
  Individual.birth
 FROM Individual WHERE id = 10 AND namechange = DATE(NOW()) LIMIT 1
