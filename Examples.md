@@ -351,7 +351,7 @@ FROM Addresses WHERE address IN (1,2);
 
 Phone numbers are stored without any formatting.  Adding back the formatting is left up to the actual application or VIEW.
 
-Phone table records.  Note that dashes have been stripped out of Phone.number
+Phone table records.  Note that dashes have been stripped out of number field.
 
 | id | country | area | number  |
 |----|---------|------|---------|
