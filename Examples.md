@@ -142,10 +142,10 @@ The VIEW EmailAddress combines the fields into a usable email address.
 SELECT email, value FROM EmailAddress WHERE email IN (1,2);
 ```
 
- email |         value         
--------|-----------------------
-     1 | Steve+NoCRUD@Jazd.com
-     2 | Steve+NoCRUD@ADB.Net
+ email |         value         |
+-------|-----------------------|
+     1 | Steve+NoCRUD@Jazd.com |
+     2 | Steve+NoCRUD@ADB.Net  |
 
 Assign an default email to a specific individual
 
@@ -181,9 +181,9 @@ WHERE individual = 10
 ;
 ```
 
- individual | type |  email  | stop 
-------------|------|---------|------
-         10 |      | 2000011 | 
+ individual | type |  email  | stop |
+------------|------|---------|------|
+         10 |      | 2000011 |      |
 
 All IBM.com email addresses and the associated individuals
 
@@ -195,9 +195,9 @@ JOIN EmailAddress ON EmailAddress.email = Email.id
 WHERE UPPER(Email.host) = UPPER('IBM.com')
 ```
 
- individual |      value      
-------------|-----------------
-         10 | Support@IBM.com
+ individual |      value      |
+------------|-----------------|
+         10 | Support@IBM.com |
 
 
 Tables used for Individual emails ![Individual Email Tables](https://github.com/jazd/Business/blob/master/diagrams/individual_email.png)
