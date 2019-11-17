@@ -40,7 +40,13 @@ ORDER BY id, nameChange;
  16 |   16 |    140 |     30 | 1920-10-08 |            | 1986-02-11
 
 Id 3, Active entry, single record namechange and death fields are NULL.
-Id 14, Inactive entry, all records have non-NULL namechange and death fields. Notice that all the name changes, have been preserved.
+
+Id 14, Inactive entry, all records have non-NULL namechange and death
+fields. Notice that all the name changes, have been preserved.
+
+When Id 14's name changed in 1953, the current entry namechange field was
+updated from NULL to '1953-01-01' and a new entry record was inserted with the
+new name (12) and the initial namechange and death fields set to NULL.
 
 ## Entities
 Entity View
