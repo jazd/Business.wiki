@@ -73,6 +73,10 @@ WHERE id = 10;
 ----|--------|--------|------------
  10 |      1 | 100000 | 1911-06-16 
 
+
+Tables used in People and Entities VIEWs ![People VIEW Tables](https://github.com/jazd/Business/blob/master/diagrams/individual.png)
+
+
 ### Entity Name Change
 
 To change Individual 10's name to 'International Business Machines Corporation'
@@ -117,9 +121,6 @@ ORDER BY nameChange;
 ----|------|--------|--------|------------|------------|-------
  10 |      |        | 100000 | 1911-06-16 | 2019-11-17 | 
  10 |      |        | 100000 | 1911-06-16 |            | 
-
-
-Tables used in People and Entities VIEWs ![People VIEW Tables](https://github.com/jazd/Business/blob/master/diagrams/individual.png)
 
 # E-mail
 
