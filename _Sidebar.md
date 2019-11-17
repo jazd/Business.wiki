@@ -14,5 +14,5 @@
     * [[People|Examples#user-content-people]]
     * [[Entities|Examples#user-content-entities]]
   * [[E-mail|Examples#user-content-e-mail]]
-  * [[URLs|Examples#user-content-urls]]
+  * [[Path|Examples#user-content-path]]
   * [[Addresses|Examples#user-content-addresses]]

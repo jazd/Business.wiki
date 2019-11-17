@@ -202,9 +202,73 @@ WHERE UPPER(Email.host) = UPPER('IBM.com')
 
 Tables used for Individual emails ![Individual Email Tables](https://github.com/jazd/Business/blob/master/diagrams/individual_email.png)
 
-# URLs
+# Path
 
-Tables used for Individual paths and URLs ![Individual Path Tables](https://github.com/jazd/Business/blob/master/diagrams/individual_path.png)
+## URL
+
+URL Path table record for the Web page www.IBM.com
+
+ id | protocol | secure |    host     | value | get 
+----|----------|--------|-------------|-------|-----
+ 10 | http     |      0 | www.IBM.com |       |     
+
+Path 10 record as a URL
+```sql
+SELECT value FROM URL WHERE path = 10;
+```
+|        value        |
+|---------------------|
+| http://www.IBM.com/ |
+
+
+Display a link to Individual 10 on a NoCRUD HTML page
+
+IndividualPath record
+
+| individual | type | path | track  | stop |
+|------------|------|------|--------|------|
+|         10 |   10 |   10 | NoCRUD |      |
+
+
+```sql
+SELECT individual, path, value AS anchor
+FROM IndividualURL
+WHERE individual = 10
+;
+```
+
+| individual | path |           anchor           |
+|------------+------+----------------------------|
+|         10 |   10 | http://www.IBM.com/?NoCRUD |
+
+
+## File
+
+Files are stored using host, path and actual file name. These values are used differently depending on the context they are needed.
+For example, as a relative path and file used in a application.
+
+Insert a file that will located using relative path 'assets/text'
+
+```sql
+SELECT GetFile('localhost', 'assets/text', 'myFile.txt') FROM DUAL;
+```
+
+Use this file path in an application query
+
+```sql
+SELECT '/var/app' || file AS filePath
+FROM Path
+JOIN File ON File.path = Path.id
+WHERE Path.get = 'myFile.txt'
+;
+```
+
+|            filepath             |
+|---------------------------------|
+| /var/app/assets/text/myFile.txt |
+
+
+Tables used for IndividualURL and URL VIEWs ![Individual Path Tables](https://github.com/jazd/Business/blob/master/diagrams/individual_path.png)
 
 # Addresses
 
