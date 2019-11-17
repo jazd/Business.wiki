@@ -96,8 +96,9 @@ The Entities VIEW shows the latest namem for Individual 10.
 ``` sql
 SELECT name, goesBy FROM Entities WHERE individual = 10;
 ```
-name                                         | goesby 
----------------------------------------------+--------
+
+ name                                        | goesby 
+---------------------------------------------|--------
  International Business Machines Corporation | IBM
 
 Actual Individual table records.
@@ -109,11 +110,11 @@ FROM Individual
 WHERE id = 10
 ORDER BY nameChange;
 ```
+
  id | name | suffix | goesby |   birth    | namechange | death 
-----+------+--------+--------+------------+------------+-------
+----|------|--------|--------|------------|------------|-------
  10 |      |        | 100000 | 1911-06-16 | 2019-11-17 | 
  10 |      |        | 100000 | 1911-06-16 |            | 
-
 
 
 Tables used in People and Entities VIEWs ![People VIEW Tables](https://github.com/jazd/Business/blob/master/diagrams/individual.png)
