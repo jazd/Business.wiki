@@ -11,11 +11,12 @@ FROM People
 WHERE individual IN (3, 14, 16);
 ```
 
-          fullname           | goesby |  birthday  | in_days |        death        
------------------------------|--------|------------|---------|---------------------
- Stephen Arthur Jazdzewski   | Steve  | 2014-11-22 |      64 | 
- Candace Lauren Fish         | Candy  | 2015-8-27  |     342 | 2008-10-23 00:00:00
- Franklin Patrick Herbert Jr | Frank  | 2014-10-8  |      19 | 1986-02-11 00:00:00
+|          fullname           | goesby |  birthday  | in_days |        death        |
+|-----------------------------|--------|------------|---------|---------------------|
+| Stephen Arthur Jazdzewski   | Steve  | 2014-11-22 |      64 |                     |
+| Candace Lauren Fish         | Candy  | 2015-8-27  |     342 | 2008-10-23 00:00:00 |
+| Franklin Patrick Herbert Jr | Frank  | 2014-10-8  |      19 | 1986-02-11 00:00:00 |
+
 
 Actual Individual table records.
 
@@ -141,10 +142,10 @@ The VIEW EmailAddress combines the fields into a usable email address.
 SELECT email, value FROM EmailAddress WHERE email IN (1,2);
 ```
 
- email |         value         |
--------|-----------------------|
-     1 | Steve+NoCRUD@Jazd.com |
-     2 | Steve+NoCRUD@ADB.Net  |
+| email |         value         |
+|-------|-----------------------|
+|     1 | Steve+NoCRUD@Jazd.com |
+|     2 | Steve+NoCRUD@ADB.Net  |
 
 Assign an default email to a specific individual
 
@@ -180,9 +181,9 @@ WHERE individual = 10
 ;
 ```
 
- individual | type |  email  | stop |
-------------|------|---------|------|
-         10 |      | 2000011 |      |
+| individual | type |  email  | stop |
+|------------|------|---------|------|
+|         10 |      | 2000011 |      |
 
 All IBM.com email addresses and the associated individuals
 
@@ -194,9 +195,9 @@ JOIN EmailAddress ON EmailAddress.email = Email.id
 WHERE UPPER(Email.host) = UPPER('IBM.com')
 ```
 
- individual |      value      |
-------------|-----------------|
-         10 | Support@IBM.com |
+| individual |      value      |
+|------------|-----------------|
+|         10 | Support@IBM.com |
 
 
 Tables used for Individual emails ![Individual Email Tables](https://github.com/jazd/Business/blob/master/diagrams/individual_email.png)
