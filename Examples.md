@@ -49,7 +49,7 @@ updated from NULL to '1953-01-01' and a new entry record was inserted with the
 new name (12) and the initial namechange and death fields set to NULL.
 
 ## Entities
-Entity View
+### Entity View
 
 ```sql
 SELECT individual, entity, name, goesBy, DATE(formed) AS formed, aged
@@ -72,6 +72,49 @@ WHERE id = 10;
  id | entity | goesby |   birth    
 ----|--------|--------|------------
  10 |      1 | 100000 | 1911-06-16 
+
+### Entity Name Change
+
+To change Individual 10's name to 'International Business Machines Corporation'
+
+Mark the current entry for Id 10 as changed.
+```sql
+UPDATE Individual SET namechange = DATE(NOW()) WHERE id = 10 AND namechange IS NULL AND death IS NULL;
+```
+Insert a new entry for Id 10.
+``` sql
+INSERT INTO Individual (id, entity, goesBy, birth)
+SELECT 10, GetEntityName('International Business Machines Corporation'),
+ Individual.goesBy,
+ Individual.birth
+FROM Individual WHERE id = 10 AND namechange = DATE(NOW()) LIMIT 1
+;
+```
+
+The Entities VIEW shows the latest namem for Individual 10.
+
+``` sql
+SELECT name, goesBy FROM Entities WHERE individual = 10;
+```
+name                                         | goesby 
+---------------------------------------------+--------
+ International Business Machines Corporation | IBM
+
+Actual Individual table records.
+```sql
+SELECT id, name, suffix, goesBy,
+ DATE(birth) AS birth, DATE(nameChange) AS nameChange,
+ DATE(death) AS death
+FROM Individual
+WHERE id = 10
+ORDER BY nameChange;
+```
+ id | name | suffix | goesby |   birth    | namechange | death 
+----+------+--------+--------+------------+------------+-------
+ 10 |      |        | 100000 | 1911-06-16 | 2019-11-17 | 
+ 10 |      |        | 100000 | 1911-06-16 |            | 
+
+
 
 Tables used in People and Entities VIEWs ![People VIEW Tables](https://github.com/jazd/Business/blob/master/diagrams/individual.png)
 
