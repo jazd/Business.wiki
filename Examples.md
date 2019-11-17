@@ -29,17 +29,17 @@ WHERE id IN (3, 14, 16)
 ORDER BY id, nameChange;
 ```
 
- id | name | suffix | goesby |    birth   | namechange |  death     
-----|------|--------|--------|------------|------------|------------
-  3 |    1 |        |     22 | 1963-11-22 |            | 
- 14 |   11 |        |        | 1942-08-27 | 1953-01-01 | 
- 14 |   11 |        |     28 | 1942-08-27 | 1961-01-01 | 
- 14 |   12 |        |     28 | 1942-08-27 | 1978-01-01 | 
- 14 |   13 |        |     28 | 1942-08-27 | 1985-01-01 | 
- 14 |   14 |        |     28 | 1942-08-27 |            | 2008-10-23 
- 16 |   16 |    140 |     30 | 1920-10-08 |            | 1986-02-11 
-
-Notice that all the name changes for Individual 14, Candy Fish, have been preserved.
+ id | name | suffix | goesby |    birth   | namechange |  death     |
+----|------|--------|--------|------------|------------|------------|
+  3 |    1 |        |     22 | 1963-11-22 |            |            | < Id 3
+ 14 |   11 |        |        | 1942-08-27 | 1953-01-01 |            |
+ 14 |   11 |        |     28 | 1942-08-27 | 1961-01-01 |            |
+ 14 |   12 |        |     28 | 1942-08-27 | 1978-01-01 |            |
+ 14 |   13 |        |     28 | 1942-08-27 | 1985-01-01 |            |
+ 14 |   14 |        |     28 | 1942-08-27 |            | 2008-10-23 | Id 14
+ 16 |   16 |    140 |     30 | 1920-10-08 |            | 1986-02-11 |
+Id 3, Active entry, single record namechange and death fields are NULL.
+Id 14, Inactive entry, all records have non-NULL namechange and death fields. Notice that all the name changes, have been preserved.
 
 ## Entities
 Entity View
