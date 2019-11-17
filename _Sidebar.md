@@ -16,3 +16,4 @@
   * [[E-mail|Examples#user-content-e-mail]]
   * [[Path|Examples#user-content-path]]
   * [[Addresses|Examples#user-content-addresses]]
+  * [[Phones|Examples#user-content-phones]]

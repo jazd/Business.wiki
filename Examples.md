@@ -349,6 +349,29 @@ FROM Addresses WHERE address IN (1,2);
 
 # Phones
 
+Phone numbers are stored without any formatting.  Adding back the formatting is left up to the actual application or VIEW.
+
+Phone table records.  Note that dashes have been stripped out of Phone.number
+
+| id | country | area | number  |
+|----|---------|------|---------|
+|  1 |       1 | 914  | 4991900 |
+|  2 |       1 | 202  | 4561111 |
+
+The Phones VIEW puts all the formatting back in.  This includes the idd and ndd fields from the Country table for the international version of the phone number.
+
+```sql
+SELECT phone, local, international
+FROM Phones
+WHERE phone IN (1,2);
+```
+
+| phone |    local     |   international    |
+|-------|--------------|--------------------|
+|     1 | 914-499-1900 | 011-1-914-499-1900 |
+|     2 | 202-456-1111 | 011-1-202-456-1111 |
+
+
 Tables used for Phones VIEW ![Phones VIEW Tables](https://github.com/jazd/Business/blob/master/diagrams/phones.png)
 
 # List
