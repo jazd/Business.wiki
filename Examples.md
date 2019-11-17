@@ -124,6 +124,82 @@ ORDER BY nameChange;
 
 # E-mail
 
+Email addresses are split into their component parts using a stored
+procedure. The email address `Steve+NoCRUD@ADB.Net` is actually stored in
+the three Email table fields username, plus, host.
+
+``` sql
+SELECT username, plus, host FROM Email WHERE id = 2;
+```
+
+ username |  plus  |  host   
+----------|--------|---------
+ Steve    | NoCRUD | ADB.Net
+
+The VIEW EmailAddress combines the fields into a usable email address.
+
+``` sql
+SELECT email, value FROM EmailAddress WHERE email IN (1,2);
+```
+
+ email |         value         
+-------|-----------------------
+     1 | Steve+NoCRUD@Jazd.com
+     2 | Steve+NoCRUD@ADB.Net
+
+Assign an default email to a specific individual
+
+``` sql
+SELECT SetIndividualEmail (10,
+ GetEmail('Support@IBM.com'),
+ NULL
+) FROM DUAL;
+
+```
+
+The new Email table entry
+
+``` sql
+SELECT id, username, plus, host
+FROM Email
+WHERE Email.id = GetEmail('Support@IBM.com')
+;
+```
+
+   id    | username | plus |  host   
+---------|----------|------|---------
+ 2000011 | Support  |      | IBM.com
+
+The new record associating this email with Individual.id 10 as the default
+type NULL
+
+``` sql
+SELECT individual, type, email, stop
+FROM IndividualEmail
+WHERE individual = 10
+ AND type IS NULL
+;
+```
+
+ individual | type |  email  | stop 
+------------|------|---------|------
+         10 |      | 2000011 | 
+
+All IBM.com email addresses and the associated individuals
+
+``` sql
+SELECT IndividualEmail.individual, EmailAddress.value
+FROM IndividualEmail
+JOIN Email ON Email.id = IndividualEmail.email
+JOIN EmailAddress ON EmailAddress.email = Email.id
+WHERE UPPER(Email.host) = UPPER('IBM.com')
+```
+
+ individual |      value      
+------------|-----------------
+         10 | Support@IBM.com
+
+
 Tables used for Individual emails ![Individual Email Tables](https://github.com/jazd/Business/blob/master/diagrams/individual_email.png)
 
 # URLs
