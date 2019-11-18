@@ -33,6 +33,8 @@ Views and especially procedures will require some custom work.  The idea is to k
 * That table is transaction-based, which means that the individual person or entities ID is not unique in the table.
 * Every change to an individual person or entity is recorded as a new transaction in the Individual table.
 
+[[Person and Entity Examples|Examples#user-content-individuals]]
+
 # Lists
 
 **Individuals**
@@ -51,8 +53,10 @@ Views and especially procedures will require some custom work.  The idea is to k
 * Subscription to a NULL list name, un-subscribes the individual from all lists
 * Only the latest subscription transaction is considered for each list
 
+[[List Examples|Examples#user-content-list]]
+
 # E-mails, URLs, Address, etc.
-E-mails, URLs, Address, and other Individual attributes.
+[[E-mails|Examples#user-content-e-mail]], [[URLs|Examples#user-content-path]], [[Address|Examples#user-content-addresses]], and other Individual attributes.
 
 1. These values change over time.
 1. Individuals may have none or many of any particular type.
