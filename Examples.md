@@ -480,9 +480,9 @@ JOIN Periods ON Periods.period = TimePeriod.period
 WHERE TimePeriod.open = true;
 ```
 
- period |   periodname   
---------|----------------
-     23 | Holiday Dinner
+| period |   periodname   |
+|--------|----------------|
+|     23 | Holiday Dinner |
 
 Complicated Holidays
 
@@ -492,10 +492,10 @@ Period 9, Labor Day, first Monday in September
 SELECT period, periodName, span, dayofweekstart, dayofmonth, month FROM PeriodSpans WHERE period = 9;
 ```
 
- period | periodname   | span | dayofweekstart | dayofmonth | month 
---------|--------------|------|----------------|------------|-------
-      9 | Labor Day    |    9 |                |            |     9
-      9 | Labor Day    |   20 |              1 |          1 |      
+| period | periodname   | span | dayofweekstart | dayofmonth | month |
+|--------|--------------|------|----------------|------------|-------|
+|      9 | Labor Day    |    9 |                |            |     9 |
+|      9 | Labor Day    |   20 |              1 |          1 |       |
 
 Period 4, Memorial Day, last Monday of May
 
@@ -503,10 +503,10 @@ Period 4, Memorial Day, last Monday of May
 SELECT period, periodName, span, dayofweekstart, dayofmonth, month FROM PeriodSpans WHERE period = 4;
 ```
 
- period |  periodname  | span | dayofweekstart | dayofmonth | month 
---------|--------------|------|----------------|------------|-------
-      4 | Memorial Day |    5 |                |            |     5
-      4 | Memorial Day |   16 |              1 |         -1 |      
+| period |  periodname  | span | dayofweekstart | dayofmonth | month |
+|--------|--------------|------|----------------|------------|-------|
+|      4 | Memorial Day |    5 |                |            |     5 |
+|      4 | Memorial Day |   16 |              1 |         -1 |       |
 
 # Parts
 
