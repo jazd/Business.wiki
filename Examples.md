@@ -374,6 +374,95 @@ Tables used for Phones VIEW ![Phones VIEW Tables](https://github.com/jazd/Busine
 
 Tables used for List VIEW  ![List VIEW Tables](https://github.com/jazd/Business/blob/master/diagrams/lists.png)
 
+List tables are complicated by the ListIndividual.id field being a foreign key for the ListIndividualName table listIndividual field.  They are further complicated by the ListIndividual table id field not being unique.
+
+The ListIndividual table is a series of entry and removal records for and named list in the ListIndividualName table.
+
+Subscribe an Individual to 4 lists by email address
+```sql
+SELECT ListSubscribeEmail('Clothing','Hats','Zippy@ADB.Net') FROM DUAL;
+SELECT ListSubscribeEmail('Clothing','Socks','Zippy@ADB.Net') FROM DUAL;
+SELECT ListSubscribeEmail('Job','Clown','Zippy@ADB.Net') FROM DUAL;
+SELECT ListSubscribeEmail('Job','Santa','Zippy@ADB.Net') FROM DUAL;
+```
+
+Show lists this individual is now subscrived to
+
+```sql
+SELECT id, nameValue AS listName, listSetValue AS listSet, send
+FROM List
+WHERE individual = GetIndividualEmail('Zippy@ADB.Net');
+```
+
+   id    | listname | listset | send 
+---------|----------|---------|------
+ 2000001 | Clothing | Hats    | to
+ 2000002 | Clothing | Socks   | to
+ 2000003 | Job      | Clown   | to
+ 2000004 | Job      | Santa   | to
+
+Unsubscribe from a list.
+
+```sql
+SELECT ListUnSubscribe('Job', 'Clown',  GetIndividualEmail('Zippy@ADB.Net')) FROM DUAL;
+```
+
+   id    | listname | listset | send 
+---------|----------|---------|------
+ 2000001 | Clothing | Hats    | to
+ 2000002 | Clothing | Socks   | to
+ 2000004 | Job      | Santa   | to
+
+Unsubscribe from all lists
+
+```sql
+INSERT INTO ListIndividual (individual) VALUES (GetIndividualEmail('Zippy@ADB.Net'));
+```
+
+No longer on any list.
+
+ id | listname | listset | send 
+----|----------|---------|------
+
+
+Re-subscribe to a list
+
+```sql
+SELECT ListSubscribeEmail('Job','Clown','Zippy@ADB.Net') FROM DUAL;
+```
+
+Still not on any list
+
+ id | listname | listset | send 
+----|----------|---------|------
+
+
+```sql
+UPDATE ListIndividual SET unList = DATE(NOW()) WHERE id IS NULL AND individual = GetIndividualEmail('Zippy@ADB.Net');
+```
+
+Back on all lists, even the list subscribed to when unsubscribed from all lists
+
+   id    | listname | listset | send 
+---------|----------|---------|------
+ 2000001 | Clothing | Hats    | to
+ 2000002 | Clothing | Socks   | to
+ 2000004 | Job      | Santa   | to
+ 2000003 | Job      | Clown   | to
+
+
+Actaul ListIndividual Table records
+
+   id    |           unlist           | individual 
+---------|----------------------------|------------
+ 2000001 |                            |    4000006
+ 2000002 |                            |    4000006
+ 2000003 | 2019-11-17 16:45:54.822776 |    4000006
+ 2000004 |                            |    4000006
+         | 2019-11-17 00:00:00        |    4000006
+ 2000003 |                            |    4000006
+
+
 # Period
 
 Tables used for Period VIEW ![List VIEW Tables](https://github.com/jazd/Business/blob/master/diagrams/events.png)
