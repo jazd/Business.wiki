@@ -467,7 +467,46 @@ Actaul ListIndividual Table records
 
 # Period
 
-Tables used for Period VIEW ![List VIEW Tables](https://github.com/jazd/Business/blob/master/diagrams/events.png)
+Tables used for Periods VIEW ![List VIEW Tables](https://github.com/jazd/Business/blob/master/diagrams/events.png)
+
+Time Periods can be made up of one or more enteries in the Month, MonthDay, DayOfWeek, and TimeOfDay tables.
+
+What time period is it right now?
+
+```sql
+SELECT TimePeriod.period, periodName
+FROM TimePeriod
+JOIN Periods ON Periods.period = TimePeriod.period
+WHERE TimePeriod.open = true;
+```
+
+ period |   periodname   
+--------|----------------
+     23 | Holiday Dinner
+
+Complicated Holidays
+
+Period 9, Labor Day, first Monday in September
+
+```sql
+SELECT period, periodName, span, dayofweekstart, dayofmonth, month FROM PeriodSpans WHERE period = 9;
+```
+
+ period | periodname   | span | dayofweekstart | dayofmonth | month 
+--------|--------------|------|----------------|------------|-------
+      9 | Labor Day    |    9 |                |            |     9
+      9 | Labor Day    |   20 |              1 |          1 |      
+
+Period 4, Memorial Day, last Monday of May
+
+```sql
+SELECT period, periodName, span, dayofweekstart, dayofmonth, month FROM PeriodSpans WHERE period = 4;
+```
+
+ period |  periodname  | span | dayofweekstart | dayofmonth | month 
+--------|--------------|------|----------------|------------|-------
+      4 | Memorial Day |    5 |                |            |     5
+      4 | Memorial Day |   16 |              1 |         -1 |      
 
 # Parts
 
