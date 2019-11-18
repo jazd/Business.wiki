@@ -437,6 +437,8 @@ Still not on any list
 ----|----------|---------|------
 
 
+Set the unList field for the unsubscribe all lists entry.
+
 ```sql
 UPDATE ListIndividual SET unList = DATE(NOW()) WHERE id IS NULL AND individual = GetIndividualEmail('Zippy@ADB.Net');
 ```
