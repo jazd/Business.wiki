@@ -469,7 +469,9 @@ Actaul ListIndividual Table records
 
 Tables used for Periods VIEW ![List VIEW Tables](https://github.com/jazd/Business/blob/master/diagrams/events.png)
 
-Time Periods can be made up of one or more enteries in the Month, MonthDay, DayOfWeek, and TimeOfDay tables.
+Time Periods can be made up of one or more entries in the Period tables Month, MonthDay, DayOfWeek, and TimeOfDay tables.
+
+Each of these tables share an id sequence.  If the Month table has a record with id 5, then none of the other Period tables can have an entry for id 5.  This allows a simplified Period table where the span field can point to a record in any of the Period tables.
 
 What time period is it right now?
 
