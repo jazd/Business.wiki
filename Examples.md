@@ -467,8 +467,6 @@ Actaul ListIndividual Table records
 
 # Period
 
-Tables used for Periods VIEW ![List VIEW Tables](https://github.com/jazd/Business/blob/master/diagrams/events.png)
-
 Time Periods can be made up of one or more entries in the Period tables Month, MonthDay, DayOfWeek, and TimeOfDay tables.
 
 Each of these tables share an id sequence.  If the Month table has a record with id 5, then none of the other Period tables can have an entry for id 5.  This allows a simplified Period table where the span field can point to a record in any of the Period tables.
@@ -509,6 +507,8 @@ SELECT period, periodName, span, dayofweekstart, dayofmonth, month FROM PeriodSp
 |--------|--------------|------|----------------|------------|-------|
 |      4 | Memorial Day |    5 |                |            |     5 |
 |      4 | Memorial Day |   16 |              1 |         -1 |       |
+
+Tables used for Periods and TimePeriod VIEWs ![List VIEW Tables](https://github.com/jazd/Business/blob/master/diagrams/events.png)
 
 # Parts
 
