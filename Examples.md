@@ -514,6 +514,8 @@ Tables used for Periods and TimePeriod VIEWs ![List VIEW Tables](https://github.
 
 Tables used for Parts VIEW ![List VIEW Tables](https://github.com/jazd/Business/blob/master/diagrams/assemblies.png)
 
+# Application Release
+
 # Web Sessions
 
 Tables used to recored Wed sessions  ![Web Sessions Tables](https://github.com/jazd/Business/blob/master/diagrams/web_session.png)
