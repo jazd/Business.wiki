@@ -24,4 +24,4 @@
   * [[Inventory|Examples#user-content-inventory]]
   * [[Application Release|Examples#user-content-application-release]]
   * [[Web Sessions|Examples#user-content-web-sessions]]
-  * [[Directed Acyclic Graphs (DAG)|Examples#user-content-dag]]
+  * [[Directed Acyclic Graph (DAG)|Examples#user-content-dag]]
