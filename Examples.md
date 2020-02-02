@@ -517,7 +517,7 @@ Tables used for Parts VIEW ![List VIEW Tables](https://github.com/jazd/Business/
 # Accounting
 
 
-![Wikipedia Example](https://en.wikipedia.org/wiki/Debits_and_credits#Further_examples) of debits and credits.
+[Wikipedia Example](https://en.wikipedia.org/wiki/Debits_and_credits#Further_examples) of debits and credits.
 
 ## Book Entries
 
@@ -533,7 +533,7 @@ Booked business is automatically entered into the proper Journals.
 
 ## Journal Entries
 
-The table from ![Wikipedia Debits and Credits Further examples](https://en.wikipedia.org/wiki/Debits_and_credits#Further_examples)
+The table from [Wikipedia Debits and Credits Further examples](https://en.wikipedia.org/wiki/Debits_and_credits#Further_examples)
 
 ```sql
 SELECT entry, account, type, debit, credit
@@ -592,13 +592,13 @@ Tables used for Inventory ![List VIEW Tables](https://github.com/jazd/Business/b
 Tables used to recored Wed sessions  ![Web Sessions Tables](https://github.com/jazd/Business/blob/master/diagrams/web_session.png)
 
 # DAG
-![Directed Acyclic Graph](https://en.wikipedia.org/wiki/Directed_acyclic_graph)
+[Directed Acyclic Graph](https://en.wikipedia.org/wiki/Directed_acyclic_graph)
 
-The implementation is based heavily on ![A Model to Represent Directed Acyclic Graphs (DAG) on SQL Databases](https://www.codeproject.com/Articles/22824/A-Model-to-Represent-Directed-Acyclic-Graphs-DAG-o)
+The implementation is based heavily on [A Model to Represent Directed Acyclic Graphs (DAG) on SQL Databases](https://www.codeproject.com/Articles/22824/A-Model-to-Represent-Directed-Acyclic-Graphs-DAG-o)
 
 ## How to Use the Edge Table
 
-Will duplicate ![figure 5](https://www.codeproject.com/Articles/22824/A-Model-to-Represent-Directed-Acyclic-Graphs-DAG-o#Figure5)
+Will duplicate [figure 5](https://www.codeproject.com/Articles/22824/A-Model-to-Represent-Directed-Acyclic-Graphs-DAG-o#Figure5)
 
 ```sql
 SELECT AddEdgeName('HelpDesk', 'Admins');
