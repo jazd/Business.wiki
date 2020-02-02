@@ -514,6 +514,77 @@ Tables used for Periods and TimePeriod VIEWs ![List VIEW Tables](https://github.
 
 Tables used for Parts VIEW ![List VIEW Tables](https://github.com/jazd/Business/blob/master/diagrams/assemblies.png)
 
+# Accounting
+
+
+![Wikipedia Example](https://en.wikipedia.org/wiki/Debits_and_credits#Further_examples) of debits and credits.
+
+## Book Entries
+
+```sql
+SELECT Book('Rent',      100)   FROM DUAL;  -- A business pays rent with cash
+SELECT Book('Sale',      50)    FROM DUAL;  -- A business receives cash for a sale
+SELECT Book('Equipment', 5200)  FROM DUAL;  -- A business buys equipment with cash
+SELECT Book('Loan',      11000) FROM DUAL;  -- A business borrows with a cash loan
+SELECT Book('Salary',    5000)  FROM DUAL;  -- A business pays salaries with cash
+```
+
+Booked business is automatically entered into the proper Journals.
+
+## Journal Entries
+
+The table from ![Wikipedia Debits and Credits Further examples](https://en.wikipedia.org/wiki/Debits_and_credits#Further_examples)
+
+```sql
+SELECT entry, account, type, debit, credit
+FROM JournalReport
+ORDER BY created, entry, rightSide
+;
+```
+
+| entry |  account  |   type    | debit | credit|
+|-------|-----------|-----------|-------|-------|
+|     1 | Rent      | Expense   |   100 |       |
+|     1 | Cash      | Asset     |       |    100|
+|     2 | Cash      | Asset     |    50 |       |
+|     2 | Sales     | Income    |       |     50|
+|     3 | Equipment | Asset     |  5200 |       |
+|     3 | Cash      | Asset     |       |   5200|
+|     4 | Cash      | Asset     | 11000 |       |
+|     4 | Loan      | Liability |       |  11000|
+|     5 | Salary    | Expense   |  5000 |       |
+|     5 | Cash      | Asset     |       |   5000|
+|       | Total     |           | 21350 |  21350|
+
+## Ledger Balances
+
+The Ledger T Accounts are also automatically updated.
+
+```sql
+SELECT ledgerName AS ledger,
+ accountName AS account,
+ debit,
+ credit
+FROM LedgerReport
+ORDER BY ledger,
+ sequence
+;
+```
+
+| ledger  |  account  | debit | credit|
+|---------|-----------|-------|-------|
+| General | Asset     | 16250 |  10300|
+| General | Liability |       |  11000|
+| General | Income    |       |     50|
+| General | Expenses  |  5100 |       |
+| General | Total     | 21350 |  21350|
+
+Tables used for Accounting ![List VIEW Tables](https://github.com/jazd/Business/blob/master/diagrams/accounting.png)
+
+# Inventory
+
+Tables used for Inventory ![List VIEW Tables](https://github.com/jazd/Business/blob/master/diagrams/inventory.png)
+
 # Application Release
 
 # Web Sessions
