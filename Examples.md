@@ -590,3 +590,60 @@ Tables used for Inventory ![List VIEW Tables](https://github.com/jazd/Business/b
 # Web Sessions
 
 Tables used to recored Wed sessions  ![Web Sessions Tables](https://github.com/jazd/Business/blob/master/diagrams/web_session.png)
+
+# DAG
+![Directed Acyclic Graph](https://en.wikipedia.org/wiki/Directed_acyclic_graph)
+
+The implementation is based heavily on ![A Model to Represent Directed Acyclic Graphs (DAG) on SQL Databases](https://www.codeproject.com/Articles/22824/A-Model-to-Represent-Directed-Acyclic-Graphs-DAG-o)
+
+## How to Use the Edge Table
+
+Will duplicate ![figure 5](https://www.codeproject.com/Articles/22824/A-Model-to-Represent-Directed-Acyclic-Graphs-DAG-o#Figure5)
+
+```sql
+SELECT AddEdgeName('HelpDesk', 'Admins');
+SELECT AddEdgeName('Ali', 'Admins');
+SELECT AddEdgeName('Ali', 'Users');
+SELECT AddEdgeName('Burcu', 'Users');
+SELECT AddEdgeName('Can', 'Users');
+SELECT AddEdgeName('Managers', 'Users');
+SELECT AddEdgeName('Technicians', 'Users');
+SELECT AddEdgeName('Demet', 'HelpDesk');
+SELECT AddEdgeName('Engin', 'HelpDesk');
+SELECT AddEdgeName('Engin', 'Users');
+SELECT AddEdgeName('Fuat', 'Managers');
+SELECT AddEdgeName('G l', 'Managers');
+SELECT AddEdgeName('Hakan', 'Technicians');
+SELECT AddEdgeName('Irmak', 'Technicians');
+SELECT AddEdgeName('ABCTechnicians', 'Technicians');
+SELECT AddEdgeName('Jale', 'ABCTechnicians');
+```
+
+```sql
+SELECT startName, hops
+FROM Edges
+WHERE stop = GetVertex('Admins')
+ORDER BY hops
+;
+```
+
+| startname | hops |
+|-----------|------|
+| HelpDesk  |    0 |
+| Ali       |    0 |
+| Demet     |    1 |
+| Engin     |    1 |
+
+```sql
+SELECT stopName, hops
+FROM Edges
+WHERE start = GetVertex('Jale')
+ORDER BY hops
+;
+```
+
+|    stopname    | hops |
+|----------------|------|
+| ABCTechnicians |    0 |
+| Technicians    |    1 |
+| Users          |    2 |
