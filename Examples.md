@@ -647,3 +647,5 @@ ORDER BY hops
 | ABCTechnicians |    0 |
 | Technicians    |    1 |
 | Users          |    2 |
+
+Tables used for DAG ![DAG Tables](https://github.com/jazd/Business/blob/master/diagrams/dag.png)
