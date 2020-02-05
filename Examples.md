@@ -598,6 +598,8 @@ The implementation is based heavily on [A Model to Represent Directed Acyclic Gr
 
 ## How to Use the Edge Table
 
+### Company Structure
+
 Will duplicate [figure 5](https://www.codeproject.com/Articles/22824/A-Model-to-Represent-Directed-Acyclic-Graphs-DAG-o#Figure5)
 
 ```sql
@@ -647,5 +649,74 @@ ORDER BY hops
 | ABCTechnicians |    0 |
 | Technicians    |    1 |
 | Users          |    2 |
+
+### Family Tree
+
+Simple Jazdzewski family tree
+
+```sql
+SELECT AddEdgeName('Family Tree', 'Jazdzewski') FROM DUAL;
+SELECT AddEdge(GetVertex('Jazdzewski'), SetIndividualVertex(1)) FROM DUAL;
+SELECT AddEdge(GetIndividualVertex(1), SetIndividualVertex(2)) FROM DUAL;
+SELECT AddEdge(GetIndividualVertex(1), SetIndividualVertex(3)) FROM DUAL;
+SELECT AddEdge(GetIndividualVertex(1), SetIndividualVertex(4)) FROM DUAL;
+SELECT AddEdge(GetIndividualVertex(3), SetIndividualVertex(5)) FROM DUAL;
+SELECT AddEdge(GetIndividualVertex(3), SetIndividualVertex(6)) FROM DUAL;
+```
+
+```sql
+SELECT startName, StopIndividualname, hops
+FROM EdgeIndividuals
+WHERE start = GetVertex('Jazdzewski')
+ORDER BY hops
+;
+```
+
+| startname  |      stopindividualname       | hops |
+|------------|-------------------------------|------|
+| Jazdzewski | Terrence Edward Jazdzewski Sr |    0 |
+| Jazdzewski | Terrence Edward Jazdzewski Jr |    1 |
+| Jazdzewski | Stephen Arthur Jazdzewski     |    1 |
+| Jazdzewski | Charles Paul Jazdzewski       |    1 |
+| Jazdzewski | Alec Xavier Jazdzewski        |    2 |
+| Jazdzewski | Devin Kyle Jazdzewski         |    2 |
+
+
+```sql
+SELECT stopIndividualname, hops
+FROM EdgeIndividuals
+WHERE start = GetIndividualVertex(3)
+ORDER BY hops
+;
+```
+
+|   stopindividualname   | hops |
+|------------------------|------|
+| Alec Xavier Jazdzewski |    0 |
+| Devin Kyle Jazdzewski  |    0 |
+
+Add grandmother
+
+```sql
+SELECT AddEdge(GetIndividualVertex(1), SetIndividualVertex(14, 'spouse')) FROM DUAL;
+```
+
+```sql
+SELECT stopIndividualname, stopType, hops
+FROM EdgeIndividuals
+WHERE start = GetIndividualVertex(1)
+ORDER BY hops
+;
+```
+
+|      stopindividualname       | stoptype | hops |
+|-------------------------------|----------|------|
+| Terrence Edward Jazdzewski Jr |          |    0 |
+| Stephen Arthur Jazdzewski     |          |    0 |
+| Charles Paul Jazdzewski       |          |    0 |
+| Candace Lauren Fish           | spouse   |    0 |
+| Alec Xavier Jazdzewski        |          |    1 |
+| Devin Kyle Jazdzewski         |          |    1 |
+
 
 Tables used for DAG ![DAG Tables](https://github.com/jazd/Business/blob/master/diagrams/dag.png)
