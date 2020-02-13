@@ -531,7 +531,7 @@ SELECT Book('Salary',    5000)  FROM DUAL;  -- A business pays salaries with cas
 
 Booked business is automatically entered into the proper Journals.
 
-## Journal Entries
+### Generated Journal Entries
 
 The table from [Wikipedia Debits and Credits Further examples](https://en.wikipedia.org/wiki/Debits_and_credits#Further_examples)
 
@@ -556,7 +556,7 @@ ORDER BY created, entry, rightSide
 |     5 | Cash      | Asset     |       |   5000|
 |       | Total     |           | 21350 |  21350|
 
-## Ledger Balances
+### Ledger Balances
 
 The Ledger T Accounts are also automatically updated.
 
@@ -578,6 +578,67 @@ ORDER BY ledger,
 | General | Income    |       |     50|
 | General | Expenses  |  5100 |       |
 | General | Total     | 21350 |  21350|
+
+## More Complex Book Entries
+Effects more than two accounts.
+
+```sql
+SELECT Book('Sale Jane Doe', 1000) FROM DUAL; -- Jane Doe makes a commission sale
+SELECT Book('Sale John Doe', 1000) FROM DUAL; -- John Doe makes a commission sale
+```
+
+### Generated Journal Entries
+
+```sql
+SELECT entry, account, type, debit, credit
+FROM JournalReport
+ORDER BY created, entry, rightSide
+;
+```
+
+| entry |       account       |   type    | debit | credit |
+|-------|---------------------|-----------|-------|--------|
+|     1 | Rent                | Expense   |   100 |        |
+|     1 | Cash                | Asset     |       |    100 |
+|     2 | Cash                | Asset     |    50 |        |
+|     2 | Sales               | Income    |       |     50 |
+|     3 | Equipment           | Asset     |  5200 |        |
+|     3 | Cash                | Asset     |       |   5200 |
+|     4 | Cash                | Asset     | 11000 |        |
+|     4 | Loan                | Liability |       |  11000 |
+|     5 | Salary              | Expense   |  5000 |        |
+|     5 | Cash                | Asset     |       |   5000 |
+|     6 | Cash                | Asset     |  1000 |        |
+|     6 | Commissions Payable | Liability |       |    200 |
+|     6 | Sales               | Income    |       |    800 |
+|     7 | Cash                | Asset     |  1000 |        |
+|     7 | Commissions Payable | Liability |       |    150 |
+|     7 | Sales               | Income    |       |    850 |
+|       | Total               |           | 23350 |  23350 |
+
+
+
+### Ledger Balances
+
+```sql
+SELECT ledgerName AS ledger,
+ accountName AS account,
+ debit,
+ credit
+FROM LedgerReport
+ORDER BY ledger,
+ sequence
+;
+```
+
+| ledger  |  account  | debit | credit |
+|---------|-----------|-------|--------|
+| General | Asset     | 18250 |  10300 |
+| General | Liability |       |  11350 |
+| General | Income    |       |   1700 |
+| General | Expenses  |  5100 |        |
+| General | Total     | 23350 |  23350 |
+
 
 Tables used for Accounting ![List VIEW Tables](https://github.com/jazd/Business/blob/master/diagrams/accounting.png)
 
