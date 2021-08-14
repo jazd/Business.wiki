@@ -639,6 +639,120 @@ ORDER BY ledger,
 | General | Expenses  |  5100 |        |
 | General | Total     | 23350 |  23350 |
 
+## Using I8N feature for Accounting VIEWs
+
+The above accounting VIEW results using different cultures.
+
+These examples where created using PostgreSQL.
+
+### es-MX
+```sql
+SELECT ClientCulture();
+DELETE FROM inject_culture;
+INSERT INTO inject_culture values (2058);
+```
+
+
+```sql
+SELECT entry, account, type, debit, credit
+FROM JournalReport
+ORDER BY created, entry, rightSide
+;
+```
+| entry |      account       |        type         | debit | credit |
+|-------|--------------------|---------------------|-------|--------|
+|     1 | Alquiler           | las expensas        |   100 |        |
+|     1 | Dinero en efectivo | la posesión capital |       |    100 |
+|     2 | Dinero en efectivo | la posesión capital |    50 |        |
+|     2 | Ventas             | Ingresos            |       |     50 |
+|     3 | Equipo             | la posesión capital |  5200 |        |
+|     3 | Dinero en efectivo | la posesión capital |       |   5200 |
+|     4 | Dinero en efectivo | la posesión capital | 11000 |        |
+|     4 | el empréstito      | la obligación       |       |  11000 |
+|     5 | Salario            | las expensas        |  5000 |        |
+|     5 | Dinero en efectivo | la posesión capital |       |   5000 |
+|     6 | Dinero en efectivo | la posesión capital |  1000 |        |
+|     6 | Comisiones a pagar | la obligación       |       |    200 |
+|     6 | Ventas             | Ingresos            |       |    800 |
+|     7 | Dinero en efectivo | la posesión capital |  1000 |        |
+|     7 | Comisiones a pagar | la obligación       |       |    150 |
+|     7 | Ventas             | Ingresos            |       |    850 |
+|       | Total              |                     | 23350 |  23350 |
+
+
+```sql
+SELECT ledgerName AS ledger,
+ accountName AS account,
+ debit,
+ credit
+FROM LedgerReport
+ORDER BY ledger,
+ sequence
+;
+```
+| ledger  |       account       | debit | credit |
+|---------|---------------------|-------|--------|
+| General | la posesión capital | 18250 |  10300 |
+| General | la obligación       |       |  11350 |
+| General | Ingreso             |       |   1700 |
+| General | las expensas        |  5100 |        |
+| General | Total               | 23350 |  23350 |
+
+### fr-FR
+```sql
+SELECT ClientCulture();
+DELETE FROM inject_culture;
+INSERT INTO inject_culture values (1036);
+```
+
+
+```sql
+SELECT entry, account, type, debit, credit
+FROM JournalReport
+ORDER BY created, entry, rightSide
+;
+```
+| entry |       account       |    type    | debit | credit |
+|-------|---------------------|------------|-------|--------|
+|     1 | Louer               | Dépenses   |   100 |        |
+|     1 | encaisser           | le capital |       |    100 |
+|     2 | encaisser           | le capital |    50 |        |
+|     2 | Ventes              | Revenu     |       |     50 |
+|     3 | Équipement          | le capital |  5200 |        |
+|     3 | encaisser           | le capital |       |   5200 |
+|     4 | encaisser           | le capital | 11000 |        |
+|     4 | la dette            | les dettes |       |  11000 |
+|     5 | le salaire          | Dépenses   |  5000 |        |
+|     5 | encaisser           | le capital |       |   5000 |
+|     6 | encaisser           | le capital |  1000 |        |
+|     6 | Commissions à payer | les dettes |       |    200 |
+|     6 | Ventes              | Revenu     |       |    800 |
+|     7 | encaisser           | le capital |  1000 |        |
+|     7 | Commissions à payer | les dettes |       |    150 |
+|     7 | Ventes              | Revenu     |       |    850 |
+|       | Total               |            | 23350 |  23350 |
+
+
+```sql
+SELECT ledgerName AS ledger,
+ accountName AS account,
+ debit,
+ credit
+FROM LedgerReport
+ORDER BY ledger,
+ sequence
+;
+```
+| ledger  |  account   | debit | credit |
+|---------|------------|-------|--------|
+| Général | le capital | 18250 |  10300 |
+| Général | les dettes |       |  11350 |
+| Général | Revenu     |       |   1700 |
+| Général | Dépenses   |  5100 |        |
+| Général | Total      | 23350 |  23350 |
+
+
+## Accounting Table Diagram
 
 Tables used for Accounting ![List VIEW Tables](https://github.com/jazd/Business/blob/master/diagrams/accounting.png)
 
