@@ -189,7 +189,8 @@ SELECT IndividualEmail.individual, EmailAddress.value
 FROM IndividualEmail
 JOIN Email ON Email.id = IndividualEmail.email
 JOIN EmailAddress ON EmailAddress.email = Email.id
-WHERE UPPER(Email.host) = UPPER('IBM.com');
+WHERE UPPER(Email.host) = UPPER('IBM.com')
+ AND IndividualEmail.stop IS NULL;
 ```
 
 | individual |      value      |
