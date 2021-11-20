@@ -375,7 +375,7 @@ Tables used for Phones VIEW ![Phones VIEW Tables](https://github.com/jazd/Busine
 
 Tables used for List VIEW  ![List VIEW Tables](https://github.com/jazd/Business/blob/master/diagrams/lists.png)
 
-List tables are complicated by the ListIndividual.id field being a foreign key for the ListIndividualName table listIndividual field.  They are further complicated by the ListIndividual table id field not being unique.
+List tables are complicated due to the ListIndividual.id field being a foreign key for the ListIndividualName table's listIndividual field.  They are further complicated by the ListIndividual table id field not being unique.
 
 The ListIndividual table is a series of entry and removal records for and named list in the ListIndividualName table.
 
@@ -390,7 +390,7 @@ SELECT ListSubscribeEmail('Job','Santa','Zippy@ADB.Net') FROM DUAL;
 Show lists this individual is now subscrived to
 
 ```sql
-SELECT id, nameValue AS listName, listSetValue AS listSet, send
+SELECT id, listNameValue AS listName, listSetValue AS listSet, send
 FROM List
 WHERE individual = GetIndividualEmail('Zippy@ADB.Net');
 ```
@@ -414,7 +414,7 @@ SELECT ListUnSubscribe('Job', 'Clown',  GetIndividualEmail('Zippy@ADB.Net')) FRO
  2000002 | Clothing | Socks   | to
  2000004 | Job      | Santa   | to
 
-Unsubscribe from all lists
+Unsubscribe from all lists by inserting the individual with id (List id) field set to null.
 
 ```sql
 INSERT INTO ListIndividual (individual) VALUES (GetIndividualEmail('Zippy@ADB.Net'));
@@ -432,7 +432,7 @@ Re-subscribe to a list
 SELECT ListSubscribeEmail('Job','Clown','Zippy@ADB.Net') FROM DUAL;
 ```
 
-Still not on any list
+Still not on any list. An individual can still maintain their subscriptions, even if they no longer show up in the List view due to the un-subscribe from all flag is set.
 
  id | listname | listset | send 
 ----|----------|---------|------
@@ -444,7 +444,7 @@ Set the unList field for the unsubscribe all lists entry.
 UPDATE ListIndividual SET unList = DATE(NOW()) WHERE id IS NULL AND individual = GetIndividualEmail('Zippy@ADB.Net');
 ```
 
-Back on all lists, even the list subscribed to when unsubscribed from all lists
+Back on all lists, even the list subscribed to when unsubscribed from all lists.
 
    id    | listname | listset | send 
 ---------|----------|---------|------
