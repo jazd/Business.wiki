@@ -757,7 +757,117 @@ ORDER BY ledger,
 
 Tables used for Accounting ![List VIEW Tables](https://github.com/jazd/Business/blob/master/diagrams/accounting.png)
 
-# Inventory
+# Inventory Movement
+
+## Simple example
+* Put a stuffed Bunny into a shopping cart.
+* Turn that cart into an order.
+* Ship the order to the customer.
+
+### Create Wish list
+```sql
+-- Create bill of type wish list
+SELECT CreateBill(
+ GetIndividualEntity('Company Supplier'),
+ GetIndividualEntity('Company Consignee'),
+ 'Wish' -- Wish list type bill
+ )
+FROM DUAL;
+
+-- Add 1 Stuffed Animal Bunny to Wish list
+SELECT AddCargo(
+ GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Wish'), -- Wish List
+ GetPart('Bunny'), -- Item
+ 1 -- Quantity
+) FROM DUAL;
+```
+
+Line items in Wish list
+```sql
+SELECT typeName AS type, consigneeName AS consignee, count, line, item, outstanding
+FROM LineItems
+WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Wish')
+;
+```
+| type |     consignee     | count | line | item  | outstanding |
+|------+-------------------+-------+------+-------+-------------|
+| Wish | Company Consignee |     1 |  100 | Bunny |           1 |
+
+
+### Create Cart
+```sql
+-- Create Cart as immediate child of Wish list
+SELECT CreateBill(
+ GetIndividualEntity('Company Supplier'),
+ GetIndividualEntity('Company Consignee'),
+ 'Cart', -- Cart type bill
+ GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Wish') -- Wish List as parent
+) FROM DUAL;
+```
+
+### Add Bunny (all cargo) to Cart
+```sql
+-- Move all wish list line items (cargo) to Cart
+SELECT MoveCargoToChild(
+ GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Wish'), -- Wish List
+ NULL, -- All cargo items
+ NULL
+) FROM DUAL;
+```
+
+
+### View Cart Contents
+
+Line items in Wish list
+```sql
+SELECT typeName AS type, consigneeName AS consignee, count, line, item, outstanding
+FROM LineItems
+WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Wish')
+;
+```
+| type |     consignee     | count | line | item  | outstanding |
+|------+-------------------+-------+------+-------+-------------|
+| Wish | Company Consignee |     1 |  100 | Bunny |           0 |
+
+Line items in Cart
+```sql
+SELECT typeName AS type, consigneeName AS consignee, count, line, item, outstanding
+FROM LineItems
+WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Cart')
+;
+```
+| type |     consignee     | count | line | item  | outstanding |
+|------+-------------------+-------+------+-------+-------------|
+| Cart | Company Consignee |     1 |  101 | Bunny |           1 |
+
+### Create Quote
+
+Create a price schedule and journal entries.
+
+### Create Order
+
+### Create Invoice
+
+### Create Payment
+
+### Ship Order
+
+### Received Order
+
+Mark clean
+
+### Flow
+
+Inventory Bin -> Shipper (received)  -> Carrier (loaded), (delivered)
+
+## More complicated example
+* Put a few stuffed animals into a shopping cart.
+* Turn most of the cart into an order.
+* Ship the order to the customer in multiple shipments.
+* Customer returns one of the items.
+* A replacement item is shipped to the customer.
+
+## Inventory Table Diagram
 
 Tables used for Inventory ![List VIEW Tables](https://github.com/jazd/Business/blob/master/diagrams/inventory.png)
 
