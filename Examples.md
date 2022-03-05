@@ -539,6 +539,7 @@ The table from [Wikipedia Debits and Credits Further examples](https://en.wikipe
 ```sql
 SELECT entry, account, type, debit, credit
 FROM JournalReport
+WHERE ledger = 1 -- General Ledger
 ORDER BY created, entry, rightSide
 ;
 ```
