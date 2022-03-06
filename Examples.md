@@ -806,7 +806,7 @@ SELECT CreateBill(
 ) FROM DUAL;
 ```
 
-### Add Bunny (all cargo) to Cart
+#### Add Bunny (all cargo) to Cart
 ```sql
 -- Move all wish list line items (cargo) to Cart
 SELECT MoveCargoToChild(
@@ -817,7 +817,7 @@ SELECT MoveCargoToChild(
 ```
 
 
-### View Cart Contents
+#### View Cart Contents
 
 Line items in Wish list
 ```sql
@@ -843,14 +843,16 @@ WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndi
 
 ### Create Quote
 
-Create a pricing schedule
+#### Create a price schedule
+
+Default schedule for purchaser
 ```sql
 -- Setup Default price schedule for Company Consignee.
 SELECT GetIndividualJobSchedule(GetIndividualEntity('Company Consignee'), GetJob('Default'), GetSchedule('Default'))
 ;
 ```
 
-Create a price schedule
+Add prices to schedule
 ```sql
 INSERT INTO Schedule (schedule, fromCount, toCount, rate)
 VALUES
@@ -862,8 +864,48 @@ VALUES (GetPart('Bunny'), GetSchedule('Default'), 14.99)
 ;
 ```
 
+#### Display price expanded line items for Cart
+
+```sql
+-- Display current line item unit price and line total
+SELECT typeName AS type, consigneeName AS consignee, count, line, item,
+ currentUnitPrice, outstanding, (currentUnitPrice * outstanding) as lineTotal
+FROM LineItems
+WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Cart')
+;
+```
+
+
+#### Child Quote from Cart
+
+```sql
+-- Create Quote as immediate child of Cart
+SELECT CreateBill(
+ GetIndividualEntity('Company Supplier'),
+ GetIndividualEntity('Company Consignee'),
+ 'Quote', -- Quote type bill
+ GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Cart') -- Cart as parent
+) FROM DUAL;
+```
+
+#### Add Bunny (all cargo) to Quote
+Fix quote prices by fixing IndividualJob in new cargo records
+
+
+```sql
+-- Move all cart line items (cargo) to Quote
+SELECT MoveCargoToChild(
+ GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Cart'), -- Cart as parent
+ NULL, -- All cargo items
+ NULL,
+ GetIndividualJobSchedule(GetIndividualEntity('Company Consignee'), GetJob('Default'), GetSchedule('Default'))
+) FROM DUAL;
+```
+
+
 ### Create Order
 
+Create a journal entry for each lineitem
 
 
 ### Create Invoice
