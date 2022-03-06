@@ -843,7 +843,15 @@ WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndi
 
 ### Create Quote
 
+Create a pricing schedule
+```sql
+-- Setup Default price schedule for Company Consignee.
+SELECT GetIndividualJobSchedule(GetIndividualEntity('Company Consignee'), GetJob('Default'), GetSchedule('Default'))
+;
+```
+
 Create a price schedule and journal entries.
+
 
 ### Create Order
 
