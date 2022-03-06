@@ -850,10 +850,21 @@ SELECT GetIndividualJobSchedule(GetIndividualEntity('Company Consignee'), GetJob
 ;
 ```
 
-Create a price schedule and journal entries.
-
+Create a price schedule
+```sql
+INSERT INTO Schedule (schedule, fromCount, toCount, rate)
+VALUES
+ (GetSchedule('Default'), 0, 99, 100),
+ (GetSchedule('Default'), 100, NULL, 80)
+;
+INSERT INTO AssemblySchedulePrice (assembly, schedule, price)
+VALUES (GetPart('Bunny'), GetSchedule('Default'), 14.99)
+;
+```
 
 ### Create Order
+
+
 
 ### Create Invoice
 
