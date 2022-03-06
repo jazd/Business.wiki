@@ -859,8 +859,8 @@ VALUES
  (GetSchedule('Default'), 0, 99, 100),
  (GetSchedule('Default'), 100, NULL, 80)
 ;
-INSERT INTO AssemblySchedulePrice (assembly, schedule, price)
-VALUES (GetPart('Bunny'), GetSchedule('Default'), 14.99)
+INSERT INTO AssemblyIndividualJobPrice (assembly, individualJob, price)
+VALUES (GetPart('Bunny'), GetIndividualJobSchedule(GetIndividualEntity('Company Consignee'), GetJob('Default'), GetSchedule('Default')), 14.99)
 ;
 ```
 
@@ -902,8 +902,39 @@ SELECT MoveCargoToChild(
 ) FROM DUAL;
 ```
 
+Line items in Quote
+```sql
+SELECT typeName AS type, consigneeName AS consignee, count, line, item, currentUnitPrice, unitprice, totalprice, outstanding
+FROM LineItems
+WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Quote')
+;
+```
+
+
+Increase the current default price of the Bunny for 'Company Consignee'
+```sql
+-- Stop current default scheduled price on Bunny
+UPDATE IndividualJob SET stop = NOW() WHERE individual = GetIndividualEntity('Company Consignee')
+;
+-- Get new IndividualJob
+SELECT GetIndividualJobSchedule(GetIndividualEntity('Company Consignee'), GetJob('Default'), GetSchedule('Default'))
+;
+INSERT INTO AssemblyIndividualJobPrice (assembly, individualJob, price)
+VALUES (GetPart('Bunny'), GetIndividualJobSchedule(GetIndividualEntity('Company Consignee'), GetJob('Default'), GetSchedule('Default')), 23.44)
+;
+```
+
+Line items in Quote again, showing new current price and quoted price
+```sql
+SELECT typeName AS type, consigneeName AS consignee, count, line, item, currentUnitPrice, unitprice, totalprice, outstanding
+FROM LineItems
+WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Quote')
+;
+```
 
 ### Create Order
+
+
 
 Create a journal entry for each lineitem
 
