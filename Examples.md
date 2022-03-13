@@ -830,6 +830,8 @@ WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndi
 |------+-------------------+-------+------+-------+-------------|
 | Wish | Company Consignee |     1 |  100 | Bunny |           0 |
 
+Notice that outstanding is 0
+
 Line items in Cart
 ```sql
 SELECT typeName AS type, consigneeName AS consignee, count, line, item, outstanding
@@ -874,6 +876,9 @@ FROM LineItems
 WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Cart')
 ;
 ```
+ type |     consignee     | count | line | item  | currentunitprice | outstanding | linetotal 
+------+-------------------+-------+------+-------+------------------+-------------+-----------
+ Cart | Company Consignee |     1 |  101 | Bunny |            14.99 |           1 |     14.99
 
 
 #### Child Quote from Cart
@@ -909,16 +914,21 @@ FROM LineItems
 WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Quote')
 ;
 ```
+ type  |     consignee     | count | line | item  | currentunitprice | unitprice | totalprice | outstanding 
+-------+-------------------+-------+------+-------+------------------+-----------+------------+-------------
+ Quote | Company Consignee |     1 |  102 | Bunny |            14.99 |     14.99 |      14.99 |           1
+
 
 
 Increase the current default price of the Bunny for 'Company Consignee'
 ```sql
--- Stop current default scheduled price on Bunny
+-- Stop current default IndividualJob price on Bunny
 UPDATE IndividualJob SET stop = NOW() WHERE individual = GetIndividualEntity('Company Consignee')
 ;
 -- Get new IndividualJob
 SELECT GetIndividualJobSchedule(GetIndividualEntity('Company Consignee'), GetJob('Default'), GetSchedule('Default'))
 ;
+-- Insert new price
 INSERT INTO AssemblyIndividualJobPrice (assembly, individualJob, price)
 VALUES (GetPart('Bunny'), GetIndividualJobSchedule(GetIndividualEntity('Company Consignee'), GetJob('Default'), GetSchedule('Default')), 23.44)
 ;
@@ -931,17 +941,58 @@ FROM LineItems
 WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Quote')
 ;
 ```
+ type  |     consignee     | count | line | item  | currentunitprice | unitprice | totalprice | outstanding 
+-------+-------------------+-------+------+-------+------------------+-----------+------------+-------------
+ Quote | Company Consignee |     1 |  102 | Bunny |            23.44 |     14.99 |      14.99 |           1
 
 ### Create Order
 
+#### Child Order from Quote
 
+```sql
+-- Create Order as immediate child of Quote
+SELECT CreateBill(
+ GetIndividualEntity('Company Supplier'),
+ GetIndividualEntity('Company Consignee'),
+ 'Order', -- Order type bill
+ GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Quote') -- Quote as parent
+) FROM DUAL;
+```
 
-Create a journal entry for each lineitem
+#### Add Bunny (all cargo) to Order
+
+```sql
+-- Move all cart line items (cargo) to Order
+SELECT MoveCargoToChild(
+ GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Quote'), -- Quote as parent
+ NULL,   -- All cargo items
+ NULL,   -- Default Job
+ NULL,   -- Default Schedual
+ 'Sale' -- Accounting Book to used
+) FROM DUAL;
+```
+
+#### Display price expanded line items from Order
+These current price and line total come from journal entries
+
+```sql
+-- Display current line item unit price and line total
+SELECT typeName AS type, consigneeName AS consignee, count, line, item,
+ currentUnitPrice,
+ unitprice, outstanding,
+ (currentUnitPrice * outstanding) as lineTotal
+FROM LineItems
+WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Order')
+;
+```
 
 
 ### Create Invoice
 
 ### Create Payment
+
+Creat Income journal entries to offset the AR
+ Maybe combined line items, not just all or whole invoice?
 
 ### Ship Order
 
@@ -959,6 +1010,7 @@ Inventory Bin -> Shipper (received)  -> Carrier (loaded), (delivered)
 * Ship the order to the customer in multiple shipments.
 * Customer returns one of the items.
 * A replacement item is shipped to the customer.
+* The customer is credited for the returned and not billed for the replacement
 
 ## Inventory Table Diagram
 
