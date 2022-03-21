@@ -794,7 +794,7 @@ WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndi
 ;
 ```
 | type |     consignee     | count | line | item  | outstanding |
-|------+-------------------+-------+------+-------+-------------|
+|------|-------------------|-------|------|-------|-------------|
 | Wish | Company Consignee |     1 |  100 | Bunny |           1 |
 
 
@@ -830,7 +830,7 @@ WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndi
 ;
 ```
 | type |     consignee     | count | line | item  | outstanding |
-|------+-------------------+-------+------+-------+-------------|
+|------|-------------------|-------|------|-------|-------------|
 | Wish | Company Consignee |     1 |  100 | Bunny |           0 |
 
 Notice that outstanding is 0
@@ -843,7 +843,7 @@ WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndi
 ;
 ```
 | type |     consignee     | count | line | item  | outstanding |
-|------+-------------------+-------+------+-------+-------------|
+|------|-------------------|-------|------|-------|-------------|
 | Cart | Company Consignee |     1 |  101 | Bunny |           1 |
 
 ### Create Quote
@@ -880,7 +880,7 @@ WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndi
 ;
 ```
  type |     consignee     | count | line | item  | currentunitprice | outstanding | linetotal 
-------+-------------------+-------+------+-------+------------------+-------------+-----------
+------|-------------------|-------|------|-------|------------------|-------------|-----------
  Cart | Company Consignee |     1 |  101 | Bunny |            14.99 |           1 |     14.99
 
 
@@ -918,7 +918,7 @@ WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndi
 ;
 ```
  type  |     consignee     | count | line | item  | currentunitprice | unitprice | totalprice | outstanding 
--------+-------------------+-------+------+-------+------------------+-----------+------------+-------------
+-------|-------------------|-------|------|-------|------------------|-----------|------------|-------------
  Quote | Company Consignee |     1 |  102 | Bunny |            14.99 |     14.99 |      14.99 |           1
 
 
@@ -945,7 +945,7 @@ WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndi
 ;
 ```
  type  |     consignee     | count | line | item  | currentunitprice | unitprice | totalprice | outstanding 
--------+-------------------+-------+------+-------+------------------+-----------+------------+-------------
+-------|-------------------|-------|------|-------|------------------|-----------|------------|-------------
  Quote | Company Consignee |     1 |  102 | Bunny |            23.44 |     14.99 |      14.99 |           1
 
 ### Create Order
@@ -989,7 +989,7 @@ WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndi
 ;
 ```
  type  |     consignee     | count | line | item  | currentunitprice | unitprice | outstanding | linetotal 
--------+-------------------+-------+------+-------+------------------+-----------+-------------+-----------
+-------|-------------------|-------|------|-------|------------------|-----------|-------------|-----------
  Order | Company Consignee |     1 |  103 | Bunny |            23.44 |     14.99 |           1 |     23.44
 
 ### Create Invoice
@@ -1026,7 +1026,7 @@ FROM LineItems
 WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Invoice')
 ```
   type   |     consignee     | count | line | item  | unitprice | outstanding | linetotal 
----------+-------------------+-------+------+-------+-----------+-------------+-----------
+---------|-------------------|-------|------|-------|-----------|-------------|-----------
  Invoice | Company Consignee |     1 |  104 | Bunny |     14.99 |           1 |     23.44
 
 
@@ -1064,7 +1064,7 @@ ORDER BY created, entry, rightSide
 ;
 ```
  entry |  account   |  type  | debit | credit 
--------+------------+--------+-------+--------
+-------|------------|--------|-------|--------
      1 | Receivable | Asset  | 14.99 |       
      1 | Sales      | Income |       |  14.99
      2 | Cash       | Asset  | 14.99 |       
