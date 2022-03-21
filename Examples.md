@@ -54,24 +54,36 @@ new name (12) and the initial namechange and death fields set to NULL.
 ```sql
 SELECT individual, entity, name, goesBy, DATE(formed) AS formed, aged
 FROM Entities
-WHERE individual = 10;
+WHERE individual IN (10,1002)
+ORDER BY individual;
 ```
-
 | individual | entity |                 name                  | goesby |   formed   |          aged           |
 |------------|--------|---------------------------------------|--------|------------|-------------------------|
-|         10 |      1 | International Business Machines, Inc. | IBM    | 1911-06-16 | 103 years 3 mons 3 days |
+|         10 |      1 | International Business Machines, Inc. | IBM    | 1911-06-16 | 110 years 9 mons 4 days |
+|       1002 |      5 | Oracle Corporation                    | Oracle | 1977-06-16 | 44 years 9 mons 4 days  |
 
-Actual Individual table record.
+
+Actual Individual table records.
 
 ```sql
-SELECT id, entity, goesBy, DATE(birth) AS birth
+SELECT Individual.id,
+ DATE(birth) AS birth,
+ DATE(nameChange) AS nameChange,
+ GoesBy.value AS goesBy,
+ Entity.name
 FROM Individual
-WHERE id = 10;
+JOIN Entity ON Entity.id = Individual.entity
+LEFT JOIN Given AS GoesBy ON GoesBy.id = Individual.goesBy
+WHERE Individual.id IN (10,1002)
+ORDER BY Individual.id, nameChange;
 ```
-
- id | entity | goesby |   birth    
-----|--------|--------|------------
- 10 |      1 | 100000 | 1911-06-16 
+|  id  |   birth    | namechange | goesby |                  name                  |
+|------|------------|------------|--------|----------------------------------------|
+|   10 | 1911-06-16 |            | IBM    | International Business Machines, Inc.  |
+| 1002 | 1977-06-16 | 1979-01-01 |        | Software Development Labs Incorporated |
+| 1002 | 1977-06-16 | 1983-01-01 |        | Relational Software, Inc               |
+| 1002 | 1977-06-16 | 1995-01-01 |        | Oracle Systems Corporation             |
+| 1002 | 1977-06-16 |            | Oracle | Oracle Corporation                     |
 
 
 Tables used in People and Entities VIEWs ![People VIEW Tables](https://github.com/jazd/Business/blob/master/diagrams/individual.png)
