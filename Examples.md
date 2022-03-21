@@ -1063,13 +1063,13 @@ FROM JournalReport
 ORDER BY created, entry, rightSide
 ;
 ```
- entry |  account   |  type  | debit | credit 
--------|------------|--------|-------|--------
-     1 | Receivable | Asset  | 14.99 |       
-     1 | Sales      | Income |       |  14.99
-     2 | Cash       | Asset  | 14.99 |       
-     2 | Receivable | Asset  |       |  14.99
-       | Total      |        | 29.98 |  29.98
+| entry |  account   |  type  | debit | credit |
+|-------|------------|--------|-------|--------|
+|     1 | Receivable | Asset  | 14.99 |        |
+|     1 | Sales      | Income |       |  14.99 |
+|     2 | Cash       | Asset  | 14.99 |        |
+|     2 | Receivable | Asset  |       |  14.99 |
+|       | Total      |        | 29.98 |  29.98 |
 
 
 ### Ship Order
