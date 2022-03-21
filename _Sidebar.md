@@ -21,7 +21,7 @@
   * [[Period|Examples#user-content-period]]
   * [[Parts|Examples#user-content-parts]]
   * [[Accounting|Examples#user-content-accounting]]
-  * [[Inventory|Examples#user-content-inventory]]
+  * [[Inventory Movement|Examples#inventory-movement]]
   * [[Application Release|Examples#user-content-application-release]]
   * [[Web Sessions|Examples#user-content-web-sessions]]
   * [[Directed Acyclic Graph (DAG)|Examples#user-content-dag]]
