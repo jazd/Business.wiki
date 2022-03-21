@@ -774,7 +774,10 @@ SELECT CreateBill(
  'Wish' -- Wish list type bill
  )
 FROM DUAL;
+```
 
+#### Add Bunny to wish list
+```sql
 -- Add 1 Stuffed Animal Bunny to Wish list
 SELECT AddCargo(
  GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Wish'), -- Wish List
@@ -968,7 +971,7 @@ SELECT MoveCargoToChild(
  NULL,   -- All cargo items
  NULL,   -- Default Job
  NULL,   -- Default Schedual
- 'Sale' -- Accounting Book to used
+ 'AR Sale' -- Accounting Book to used
 ) FROM DUAL;
 ```
 
@@ -985,14 +988,89 @@ FROM LineItems
 WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Order')
 ;
 ```
-
+ type  |     consignee     | count | line | item  | currentunitprice | unitprice | outstanding | linetotal 
+-------+-------------------+-------+------+-------+------------------+-----------+-------------+-----------
+ Order | Company Consignee |     1 |  103 | Bunny |            23.44 |     14.99 |           1 |     23.44
 
 ### Create Invoice
 
-### Create Payment
+```sql
+-- Create Invoice as immediate child of Order
+SELECT CreateBill(
+ GetIndividualEntity('Company Supplier'),
+ GetIndividualEntity('Company Consignee'),
+ 'Invoice', -- Invoice type bill
+ GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Order') -- Order as parent
+) FROM DUAL;
+```
 
-Creat Income journal entries to offset the AR
- Maybe combined line items, not just all or whole invoice?
+#### Add Bunny (all cargo) to Invoice
+
+```sql
+-- Move all cart line items (cargo) to Invoice
+SELECT MoveCargoToChild(
+ GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Order'), -- Order as parent
+ NULL,   -- All cargo items
+ NULL,   -- Default Job
+ NULL    -- Default Schedual
+) FROM DUAL;
+```
+
+#### Display price expanded line items for Invoice
+```sql
+-- Display current line item unit price and line total
+SELECT typeName AS type, consigneeName AS consignee, count, line, item,
+ unitprice, outstanding,
+ (currentUnitPrice * outstanding) as lineTotal
+FROM LineItems
+WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Invoice')
+```
+  type   |     consignee     | count | line | item  | unitprice | outstanding | linetotal 
+---------+-------------------+-------+------+-------+-----------+-------------+-----------
+ Invoice | Company Consignee |     1 |  104 | Bunny |     14.99 |           1 |     23.44
+
+
+### Create Payment
+Payment receipt
+
+```sql
+-- Create Receipt as immediate child of Invoice
+SELECT CreateBill(
+ GetIndividualEntity('Company Supplier'),
+ GetIndividualEntity('Company Consignee'),
+ 'Receipt', -- Invoice type bill
+ GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Invoice') -- Invoice as parent
+) FROM DUAL;
+```
+
+#### Add Bunny (all cargo) to Receipt
+
+```sql
+-- Move all cart line items (cargo) to Receipt
+SELECT MoveCargoToChild(
+ GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Invoice'), -- Invoice as parent
+ NULL,   -- All cargo items
+ NULL,   -- Default Job
+ NULL,   -- Default Schedual
+ 'AR Payment' -- Accounting Book to used
+) FROM DUAL;
+```
+
+### Show Accounts for this transaction
+```sql
+SELECT entry, account, type, debit, credit
+FROM JournalReport
+ORDER BY created, entry, rightSide
+;
+```
+ entry |  account   |  type  | debit | credit 
+-------+------------+--------+-------+--------
+     1 | Receivable | Asset  | 14.99 |       
+     1 | Sales      | Income |       |  14.99
+     2 | Cash       | Asset  | 14.99 |       
+     2 | Receivable | Asset  |       |  14.99
+       | Total      |        | 29.98 |  29.98
+
 
 ### Ship Order
 
