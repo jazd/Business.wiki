@@ -39,14 +39,14 @@ ORDER BY id, nameChange;
  14 |   14 |        |     28 | 1942-08-27 |            | 2008-10-23
  16 |   16 |    140 |     30 | 1920-10-08 |            | 1986-02-11
 
-Id 3, Active entry, single record namechange and death fields are NULL.
+Id 3, Active entry, single record name change and death fields are NULL.
 
-Id 14, Inactive entry, all records have non-NULL namechange and death
+Id 14, Inactive entry, all records have non-NULL name change and death
 fields. Notice that all the name changes, have been preserved.
 
-When Id 14's name changed in 1953, the current entry namechange field was
+When Id 14's name changed in 1953, the current entry name change field was
 updated from NULL to '1953-01-01' and a new entry record was inserted with the
-new name (12) and the initial namechange and death fields set to NULL.
+new name (12) and the initial name change and death fields set to NULL.
 
 ## Entities
 ### Entity View
@@ -294,7 +294,7 @@ Tables used for Addresses VIEW ![Addresses VIEW Tables](https://github.com/jazd/
 
 Code is the Long ISO Country code.
 
-The International Dialing Prefix (idd) National Direct Dailing (ndd) fileds are used for composing the numbers actually to dial when calling a phone number in another country.
+The International Dialing Prefix (idd) National Direct Dialing (ndd) fields are used for composing the numbers actually to dial when calling a phone number in another country.
 
 
 ## Postal
@@ -399,7 +399,7 @@ SELECT ListSubscribeEmail('Job','Clown','Zippy@ADB.Net') FROM DUAL;
 SELECT ListSubscribeEmail('Job','Santa','Zippy@ADB.Net') FROM DUAL;
 ```
 
-Show lists this individual is now subscrived to
+Show lists this individual is now subscribed to
 
 ```sql
 SELECT id, listNameValue AS listName, listSetValue AS listSet, send
@@ -466,7 +466,7 @@ Back on all lists, even the list subscribed to when unsubscribed from all lists.
  2000003 | Job      | Clown   | to
 
 
-Actaul ListIndividual Table records
+Actual ListIndividual Table records
 
 |   id    |           unlist           | individual |
 |---------|----------------------------|------------|
@@ -653,7 +653,7 @@ ORDER BY ledger,
 | General | Expenses  |  5100 |        |
 | General | Total     | 23350 |  23350 |
 
-## Using I8N feature for Accounting VIEWs
+## Using I18N feature for Accounting VIEWs
 
 The above accounting VIEW results using different cultures.
 
