@@ -538,7 +538,7 @@ Tables used for Parts VIEW ![List VIEW Tables](https://github.com/jazd/Business/
 SELECT Book('Rent',      100)   FROM DUAL;  -- A business pays rent with cash
 SELECT Book('Sale',      50)    FROM DUAL;  -- A business receives cash for a sale
 SELECT Book('Equipment', 5200)  FROM DUAL;  -- A business buys equipment with cash
-SELECT Book('Loan',      11000) FROM DUAL;  -- A business borrows with a cash loan
+SELECT Book('Loan',      11000) FROM DUAL;  -- A business borrows cash with loan
 SELECT Book('Salary',    5000)  FROM DUAL;  -- A business pays salaries with cash
 ```
 
@@ -549,7 +549,9 @@ Booked business is automatically entered into the proper Journals.
 The table from [Wikipedia Debits and Credits Further examples](https://en.wikipedia.org/wiki/Debits_and_credits#Further_examples)
 
 ```sql
-SELECT entry, account, type, debit, credit
+SELECT entry, account, type,
+ CAST(debit AS NUMERIC(19,0)),
+ CAST(credit AS NUMERIC(19,0))
 FROM JournalReport
 WHERE ledger = 1 -- General Ledger
 ORDER BY created, entry, rightSide
@@ -577,8 +579,8 @@ The Ledger T Accounts are also automatically updated.
 ```sql
 SELECT ledgerName AS ledger,
  accountName AS account,
- debit,
- credit
+ CAST(debit AS NUMERIC(19,0)),
+ CAST(credit AS NUMERIC(19,0))
 FROM LedgerReport
 ORDER BY ledger,
  sequence
@@ -604,7 +606,9 @@ SELECT Book('Sale John Doe', 1000) FROM DUAL; -- John Doe makes a commission sal
 ### Generated Journal Entries
 
 ```sql
-SELECT entry, account, type, debit, credit
+SELECT entry, account, type,
+ CAST(debit AS NUMERIC(19,0)),
+ CAST(credit AS NUMERIC(19,0))
 FROM JournalReport
 ORDER BY created, entry, rightSide
 ;
@@ -637,8 +641,8 @@ ORDER BY created, entry, rightSide
 ```sql
 SELECT ledgerName AS ledger,
  accountName AS account,
- debit,
- credit
+ CAST(debit AS NUMERIC(19,0)),
+ CAST(credit AS NUMERIC(19,0))
 FROM LedgerReport
 ORDER BY ledger,
  sequence
@@ -668,7 +672,9 @@ INSERT INTO inject_culture values (2058);
 
 
 ```sql
-SELECT entry, account, type, debit, credit
+SELECT entry, account, type,
+ CAST(debit AS NUMERIC(19,0)),
+ CAST(credit AS NUMERIC(19,0))
 FROM JournalReport
 ORDER BY created, entry, rightSide
 ;
@@ -697,8 +703,8 @@ ORDER BY created, entry, rightSide
 ```sql
 SELECT ledgerName AS ledger,
  accountName AS account,
- debit,
- credit
+ CAST(debit AS NUMERIC(19,0)),
+ CAST(credit AS NUMERIC(19,0))
 FROM LedgerReport
 ORDER BY ledger,
  sequence
@@ -721,7 +727,9 @@ INSERT INTO inject_culture values (1036);
 
 
 ```sql
-SELECT entry, account, type, debit, credit
+SELECT entry, account, type,
+ CAST(debit AS NUMERIC(19,0)),
+ CAST(credit AS NUMERIC(19,0))
 FROM JournalReport
 ORDER BY created, entry, rightSide
 ;
@@ -750,8 +758,8 @@ ORDER BY created, entry, rightSide
 ```sql
 SELECT ledgerName AS ledger,
  accountName AS account,
- debit,
- credit
+ CAST(debit AS NUMERIC(19,0)),
+ CAST(credit AS NUMERIC(19,0))
 FROM LedgerReport
 ORDER BY ledger,
  sequence
