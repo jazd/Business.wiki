@@ -8,7 +8,8 @@ People View
 ```sql
 SELECT fullname, goesBy, birthday, in_days, death
 FROM People
-WHERE individual IN (3, 14, 16);
+WHERE individual IN (3, 14, 16)
+;
 ```
 
 |          fullname           | goesby |  birthday  | in_days |        death        |
@@ -26,7 +27,8 @@ SELECT id, name, suffix, goesBy,
  DATE(death) AS death
 FROM Individual
 WHERE id IN (3, 14, 16)
-ORDER BY id, nameChange;
+ORDER BY id, nameChange
+;
 ```
 
  id | name | suffix | goesby |    birth   | namechange |  death     
@@ -55,7 +57,8 @@ new name (12) and the initial name change and death fields set to NULL.
 SELECT individual, entity, name, goesBy, DATE(formed) AS formed, aged
 FROM Entities
 WHERE individual IN (10,1002)
-ORDER BY individual;
+ORDER BY individual
+;
 ```
 | individual | entity |                 name                  | goesby |   formed   |          aged           |
 |------------|--------|---------------------------------------|--------|------------|-------------------------|
@@ -75,7 +78,8 @@ FROM Individual
 JOIN Entity ON Entity.id = Individual.entity
 LEFT JOIN Given AS GoesBy ON GoesBy.id = Individual.goesBy
 WHERE Individual.id IN (10,1002)
-ORDER BY Individual.id, nameChange;
+ORDER BY Individual.id, nameChange
+;
 ```
 |  id  |   birth    | namechange | goesby |                  name                  |
 |------|------------|------------|--------|----------------------------------------|
@@ -96,7 +100,8 @@ To change Individual 10's name to 'International Business Machines Corporation'
 Mark the current entry for Id 10 as changed.
 ```sql
 UPDATE Individual SET namechange = DATE(NOW())
-WHERE id = 10 AND namechange IS NULL AND death IS NULL;
+WHERE id = 10 AND namechange IS NULL AND death IS NULL
+;
 ```
 Insert a new entry for Id 10.
 ``` sql
@@ -112,7 +117,8 @@ FROM Individual WHERE id = 10 AND namechange = DATE(NOW()) LIMIT 1
 The Entities VIEW shows the latest namem for Individual 10.
 
 ``` sql
-SELECT name, goesBy FROM Entities WHERE individual = 10;
+SELECT name, goesBy FROM Entities WHERE individual = 10
+;
 ```
 
  name                                        | goesby 
@@ -126,7 +132,8 @@ SELECT id, name, suffix, goesBy,
  DATE(death) AS death
 FROM Individual
 WHERE id = 10
-ORDER BY nameChange;
+ORDER BY nameChange
+;
 ```
 
  id | name | suffix | goesby |   birth    | namechange | death 
@@ -141,7 +148,8 @@ procedure. The email address `Steve+NoCRUD@ADB.Net` is actually stored in
 the three Email table fields username, plus, host.
 
 ``` sql
-SELECT username, plus, host FROM Email WHERE id = 2;
+SELECT username, plus, host FROM Email WHERE id = 2
+;
 ```
 
  username |  plus  |  host   
@@ -151,7 +159,8 @@ SELECT username, plus, host FROM Email WHERE id = 2;
 The VIEW EmailAddress combines the fields into a usable email address.
 
 ``` sql
-SELECT email, value FROM EmailAddress WHERE email IN (1,2);
+SELECT email, value FROM EmailAddress WHERE email IN (1,2)
+;
 ```
 
 | email |         value         |
@@ -173,7 +182,8 @@ The new Email table entry
 ``` sql
 SELECT id, username, plus, host
 FROM Email
-WHERE Email.id = GetEmail('Support@IBM.com');
+WHERE Email.id = GetEmail('Support@IBM.com')
+;
 ```
 
    id    | username | plus |  host   
@@ -187,7 +197,8 @@ type NULL
 SELECT individual, type, email, stop
 FROM IndividualEmail
 WHERE individual = 10
- AND type IS NULL;
+ AND type IS NULL
+;
 ```
 
 | individual | type |  email  | stop |
@@ -202,7 +213,8 @@ FROM IndividualEmail
 JOIN Email ON Email.id = IndividualEmail.email
 JOIN EmailAddress ON EmailAddress.email = Email.id
 WHERE UPPER(Email.host) = UPPER('IBM.com')
- AND IndividualEmail.stop IS NULL;
+ AND IndividualEmail.stop IS NULL
+;
 ```
 
 | individual |      value      |
@@ -224,7 +236,8 @@ URL Path table record for the Web page www.IBM.com
 
 Path 10 record as a URL
 ```sql
-SELECT value FROM URL WHERE path = 10;
+SELECT value FROM URL WHERE path = 10
+;
 ```
 |        value        |
 |---------------------|
@@ -260,7 +273,8 @@ For example, as a relative path and file used in a application.
 Insert a file that will located using relative path 'assets/text'
 
 ```sql
-SELECT GetFile('localhost', 'assets/text', 'myFile.txt') FROM DUAL;
+SELECT GetFile('localhost', 'assets/text', 'myFile.txt') FROM DUAL
+;
 ```
 
 Use this file path in an application query
@@ -269,7 +283,8 @@ Use this file path in an application query
 SELECT '/var/app' || file AS filePath
 FROM Path
 JOIN File ON File.path = Path.id
-WHERE Path.get = 'myFile.txt';
+WHERE Path.get = 'myFile.txt'
+;
 ```
 
 |            filepath             |
@@ -335,7 +350,8 @@ WHERE Postal.id IN (110,111)
 An address record consists of an address line, postal id and a postal plus 4.  Technically for addresses in the USA, only a postal and plus4 is needed for any street address.
 
 ```sql
-SELECT id, line1, postal, postalPlus FROM Address WHERE id in (1,2);
+SELECT id, line1, postal, postalPlus FROM Address WHERE id in (1,2)
+;
 ```
 
 | id |            line1            | postal | postalplus |
@@ -347,7 +363,8 @@ Using the Addresses VIEW
 
 ```sql
 SELECT address, line1, city, state, zipcode, countryCode
-FROM Addresses WHERE address IN (1,2);
+FROM Addresses WHERE address IN (1,2)
+;
 ```
 
 | address |            line1            |    city    | state |  zipcode   | countrycode |
@@ -372,7 +389,8 @@ The Phones VIEW puts all the formatting back in.  This includes the idd and ndd 
 ```sql
 SELECT phone, local, international
 FROM Phones
-WHERE phone IN (1,2);
+WHERE phone IN (1,2)
+;
 ```
 
 | phone |    local     |   international    |
@@ -404,7 +422,8 @@ Show lists this individual is now subscribed to
 ```sql
 SELECT id, listNameValue AS listName, listSetValue AS listSet, send
 FROM List
-WHERE individual = GetIndividualEmail('Zippy@ADB.Net');
+WHERE individual = GetIndividualEmail('Zippy@ADB.Net')
+;
 ```
 
    id    | listname | listset | send 
@@ -417,7 +436,8 @@ WHERE individual = GetIndividualEmail('Zippy@ADB.Net');
 Unsubscribe from a list.
 
 ```sql
-SELECT ListUnSubscribe('Job', 'Clown',  GetIndividualEmail('Zippy@ADB.Net')) FROM DUAL;
+SELECT ListUnSubscribe('Job', 'Clown',  GetIndividualEmail('Zippy@ADB.Net')) FROM DUAL
+;
 ```
 
    id    | listname | listset | send 
@@ -429,7 +449,8 @@ SELECT ListUnSubscribe('Job', 'Clown',  GetIndividualEmail('Zippy@ADB.Net')) FRO
 Unsubscribe from all lists by inserting the individual with id (List id) field set to null.
 
 ```sql
-INSERT INTO ListIndividual (individual) VALUES (GetIndividualEmail('Zippy@ADB.Net'));
+INSERT INTO ListIndividual (individual) VALUES (GetIndividualEmail('Zippy@ADB.Net'))
+;
 ```
 
 No longer on any list.
@@ -441,7 +462,8 @@ No longer on any list.
 Re-subscribe to a list
 
 ```sql
-SELECT ListSubscribeEmail('Job','Clown','Zippy@ADB.Net') FROM DUAL;
+SELECT ListSubscribeEmail('Job','Clown','Zippy@ADB.Net') FROM DUAL
+;
 ```
 
 Still not on any list. An individual can still maintain their subscriptions, even if they no longer show up in the List view due to the un-subscribe from all flag is set.
@@ -453,7 +475,10 @@ Still not on any list. An individual can still maintain their subscriptions, eve
 Set the unList field for the unsubscribe all lists entry.
 
 ```sql
-UPDATE ListIndividual SET unList = DATE(NOW()) WHERE id IS NULL AND individual = GetIndividualEmail('Zippy@ADB.Net');
+UPDATE ListIndividual SET unList = DATE(NOW())
+WHERE id IS NULL
+ AND individual = GetIndividualEmail('Zippy@ADB.Net')
+;
 ```
 
 Back on all lists, even the list subscribed to when unsubscribed from all lists.
@@ -490,7 +515,8 @@ What time period is it right now?
 SELECT TimePeriod.period, periodName
 FROM TimePeriod
 JOIN Periods ON Periods.period = TimePeriod.period
-WHERE TimePeriod.open = true;
+WHERE TimePeriod.open = true
+;
 ```
 
 | period |   periodname   |
@@ -502,7 +528,8 @@ Complicated Holidays
 Period 9, Labor Day, first Monday in September
 
 ```sql
-SELECT period, periodName, span, dayofweekstart, dayofmonth, month FROM PeriodSpans WHERE period = 9;
+SELECT period, periodName, span, dayofweekstart, dayofmonth, month FROM PeriodSpans WHERE period = 9
+;
 ```
 
 | period | periodname   | span | dayofweekstart | dayofmonth | month |
@@ -513,7 +540,8 @@ SELECT period, periodName, span, dayofweekstart, dayofmonth, month FROM PeriodSp
 Period 4, Memorial Day, last Monday of May
 
 ```sql
-SELECT period, periodName, span, dayofweekstart, dayofmonth, month FROM PeriodSpans WHERE period = 4;
+SELECT period, periodName, span, dayofweekstart, dayofmonth, month FROM PeriodSpans WHERE period = 4
+;
 ```
 
 | period |  periodname  | span | dayofweekstart | dayofmonth | month |
@@ -667,7 +695,8 @@ These examples where created using PostgreSQL.
 ```sql
 SELECT ClientCulture();
 DELETE FROM inject_culture;
-INSERT INTO inject_culture values (2058);
+INSERT INTO inject_culture values (2058)
+;
 ```
 
 
@@ -722,7 +751,8 @@ ORDER BY ledger,
 ```sql
 SELECT ClientCulture();
 DELETE FROM inject_culture;
-INSERT INTO inject_culture values (1036);
+INSERT INTO inject_culture values (1036)
+;
 ```
 
 
@@ -793,24 +823,28 @@ SELECT CreateBill(
  GetIndividualEntity('Company Consignee'),
  'Wish' -- Wish list type bill
  )
-FROM DUAL;
+FROM DUAL
+;
 ```
 
 #### Add Bunny to wish list
 ```sql
 -- Add 1 Stuffed Animal Bunny to Wish list
 SELECT AddCargo(
- GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Wish'), -- Wish List
+ GetOutstandingBill(GetIndividualEntity('Company Supplier'),
+ GetIndividualEntity('Company Consignee'), 'Wish'), -- Wish List
  GetPart('Bunny'), -- Item
  1 -- Quantity
-) FROM DUAL;
+) FROM DUAL
+;
 ```
 
 Line items in Wish list
 ```sql
 SELECT typeName AS type, consigneeName AS consignee, count, line, item, outstanding
 FROM LineItems
-WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Wish')
+WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'),
+ GetIndividualEntity('Company Consignee'), 'Wish')
 ;
 ```
 | type |     consignee     | count | line | item  | outstanding |
@@ -825,18 +859,22 @@ SELECT CreateBill(
  GetIndividualEntity('Company Supplier'),
  GetIndividualEntity('Company Consignee'),
  'Cart', -- Cart type bill
- GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Wish') -- Wish List as parent
-) FROM DUAL;
+ GetOutstandingBill(GetIndividualEntity('Company Supplier'),
+  GetIndividualEntity('Company Consignee'), 'Wish') -- Wish List as parent
+) FROM DUAL
+;
 ```
 
 #### Add Bunny (all cargo) to Cart
 ```sql
 -- Move all wish list line items (cargo) to Cart
 SELECT MoveCargoToChild(
- GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Wish'), -- Wish List
+ GetOutstandingBill(GetIndividualEntity('Company Supplier'),
+ GetIndividualEntity('Company Consignee'), 'Wish'), -- Wish List
  NULL, -- All cargo items
  NULL
-) FROM DUAL;
+) FROM DUAL
+;
 ```
 
 
@@ -846,7 +884,8 @@ Line items in Wish list
 ```sql
 SELECT typeName AS type, consigneeName AS consignee, count, line, item, outstanding
 FROM LineItems
-WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Wish')
+WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'),
+ GetIndividualEntity('Company Consignee'), 'Wish')
 ;
 ```
 | type |     consignee     | count | line | item  | outstanding |
@@ -859,7 +898,8 @@ Line items in Cart
 ```sql
 SELECT typeName AS type, consigneeName AS consignee, count, line, item, outstanding
 FROM LineItems
-WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Cart')
+WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'),
+ GetIndividualEntity('Company Consignee'), 'Cart')
 ;
 ```
 | type |     consignee     | count | line | item  | outstanding |
@@ -873,7 +913,8 @@ WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndi
 Default schedule for purchaser
 ```sql
 -- Setup Default price schedule for Company Consignee.
-SELECT GetIndividualJobSchedule(GetIndividualEntity('Company Consignee'), GetJob('Default'), GetSchedule('Default'))
+SELECT GetIndividualJobSchedule(GetIndividualEntity('Company Consignee'),
+ GetJob('Default'), GetSchedule('Default'))
 ;
 ```
 
@@ -885,7 +926,9 @@ VALUES
  (GetSchedule('Default'), 100, NULL, 80)
 ;
 INSERT INTO AssemblyIndividualJobPrice (assembly, individualJob, price)
-VALUES (GetPart('Bunny'), GetIndividualJobSchedule(GetIndividualEntity('Company Consignee'), GetJob('Default'), GetSchedule('Default')), 14.99)
+VALUES (GetPart('Bunny'),
+ GetIndividualJobSchedule(GetIndividualEntity('Company Consignee'),
+ GetJob('Default'), GetSchedule('Default')), 14.99)
 ;
 ```
 
@@ -896,7 +939,8 @@ VALUES (GetPart('Bunny'), GetIndividualJobSchedule(GetIndividualEntity('Company 
 SELECT typeName AS type, consigneeName AS consignee, count, line, item,
  currentUnitPrice, outstanding, (currentUnitPrice * outstanding) as lineTotal
 FROM LineItems
-WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Cart')
+WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'),
+ GetIndividualEntity('Company Consignee'), 'Cart')
 ;
 ```
  type |     consignee     | count | line | item  | currentunitprice | outstanding | linetotal 
@@ -912,8 +956,10 @@ SELECT CreateBill(
  GetIndividualEntity('Company Supplier'),
  GetIndividualEntity('Company Consignee'),
  'Quote', -- Quote type bill
- GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Cart') -- Cart as parent
-) FROM DUAL;
+ GetOutstandingBill(GetIndividualEntity('Company Supplier'),
+ GetIndividualEntity('Company Consignee'), 'Cart') -- Cart as parent
+) FROM DUAL
+;
 ```
 
 #### Add Bunny (all cargo) to Quote
@@ -923,18 +969,30 @@ Fix quote prices by fixing IndividualJob in new cargo records
 ```sql
 -- Move all cart line items (cargo) to Quote
 SELECT MoveCargoToChild(
- GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Cart'), -- Cart as parent
+ GetOutstandingBill(GetIndividualEntity('Company Supplier'),
+ GetIndividualEntity('Company Consignee'), 'Cart'), -- Cart as parent
  NULL, -- All cargo items
  NULL,
- GetIndividualJobSchedule(GetIndividualEntity('Company Consignee'), GetJob('Default'), GetSchedule('Default'))
-) FROM DUAL;
+ GetIndividualJobSchedule(GetIndividualEntity('Company Consignee'),
+ GetJob('Default'), GetSchedule('Default'))
+) FROM DUAL
+;
 ```
 
 Line items in Quote
 ```sql
-SELECT typeName AS type, consigneeName AS consignee, count, line, item, currentUnitPrice, unitprice, totalprice, outstanding
+SELECT typeName AS type,
+ consigneeName AS consignee,
+ count,
+ line,
+ item,
+ currentUnitPrice,
+ unitprice,
+ totalprice,
+ outstanding
 FROM LineItems
-WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Quote')
+WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'),
+ GetIndividualEntity('Company Consignee'), 'Quote')
 ;
 ```
  type  |     consignee     | count | line | item  | currentunitprice | unitprice | totalprice | outstanding 
@@ -949,19 +1007,32 @@ Increase the current default price of the Bunny for 'Company Consignee'
 UPDATE IndividualJob SET stop = NOW() WHERE individual = GetIndividualEntity('Company Consignee')
 ;
 -- Get new IndividualJob
-SELECT GetIndividualJobSchedule(GetIndividualEntity('Company Consignee'), GetJob('Default'), GetSchedule('Default'))
+SELECT GetIndividualJobSchedule(GetIndividualEntity('Company Consignee'),
+ GetJob('Default'),
+ GetSchedule('Default'))
 ;
 -- Insert new price
 INSERT INTO AssemblyIndividualJobPrice (assembly, individualJob, price)
-VALUES (GetPart('Bunny'), GetIndividualJobSchedule(GetIndividualEntity('Company Consignee'), GetJob('Default'), GetSchedule('Default')), 23.44)
+VALUES (GetPart('Bunny'),
+ GetIndividualJobSchedule(GetIndividualEntity('Company Consignee'),
+ GetJob('Default'), GetSchedule('Default')), 23.44)
 ;
 ```
 
 Line items in Quote again, showing new current price and quoted price
 ```sql
-SELECT typeName AS type, consigneeName AS consignee, count, line, item, currentUnitPrice, unitprice, totalprice, outstanding
+SELECT typeName AS type,
+ consigneeName AS consignee,
+ count,
+ line,
+ item,
+ currentUnitPrice,
+ unitprice,
+ totalprice,
+ outstanding
 FROM LineItems
-WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Quote')
+WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'),
+ GetIndividualEntity('Company Consignee'), 'Quote')
 ;
 ```
  type  |     consignee     | count | line | item  | currentunitprice | unitprice | totalprice | outstanding 
@@ -978,8 +1049,10 @@ SELECT CreateBill(
  GetIndividualEntity('Company Supplier'),
  GetIndividualEntity('Company Consignee'),
  'Order', -- Order type bill
- GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Quote') -- Quote as parent
-) FROM DUAL;
+ GetOutstandingBill(GetIndividualEntity('Company Supplier'),
+ GetIndividualEntity('Company Consignee'), 'Quote') -- Quote as parent
+) FROM DUAL
+;
 ```
 
 #### Add Bunny (all cargo) to Order
@@ -987,12 +1060,14 @@ SELECT CreateBill(
 ```sql
 -- Move all cart line items (cargo) to Order
 SELECT MoveCargoToChild(
- GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Quote'), -- Quote as parent
+ GetOutstandingBill(GetIndividualEntity('Company Supplier'),
+  GetIndividualEntity('Company Consignee'), 'Quote'), -- Quote as parent
  NULL,   -- All cargo items
  NULL,   -- Default Job
  NULL,   -- Default Schedual
  'AR Sale' -- Accounting Book to used
-) FROM DUAL;
+) FROM DUAL
+;
 ```
 
 #### Display price expanded line items from Order
@@ -1005,7 +1080,8 @@ SELECT typeName AS type, consigneeName AS consignee, count, line, item,
  unitprice, outstanding,
  (currentUnitPrice * outstanding) as lineTotal
 FROM LineItems
-WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Order')
+WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'),
+ GetIndividualEntity('Company Consignee'), 'Order')
 ;
 ```
  type  |     consignee     | count | line | item  | currentunitprice | unitprice | outstanding | linetotal 
@@ -1020,8 +1096,10 @@ SELECT CreateBill(
  GetIndividualEntity('Company Supplier'),
  GetIndividualEntity('Company Consignee'),
  'Invoice', -- Invoice type bill
- GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Order') -- Order as parent
-) FROM DUAL;
+ GetOutstandingBill(GetIndividualEntity('Company Supplier'),
+ GetIndividualEntity('Company Consignee'), 'Order') -- Order as parent
+) FROM DUAL
+;
 ```
 
 #### Add Bunny (all cargo) to Invoice
@@ -1029,11 +1107,13 @@ SELECT CreateBill(
 ```sql
 -- Move all cart line items (cargo) to Invoice
 SELECT MoveCargoToChild(
- GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Order'), -- Order as parent
+ GetOutstandingBill(GetIndividualEntity('Company Supplier'),
+  GetIndividualEntity('Company Consignee'), 'Order'), -- Order as parent
  NULL,   -- All cargo items
  NULL,   -- Default Job
  NULL    -- Default Schedual
-) FROM DUAL;
+) FROM DUAL
+;
 ```
 
 #### Display price expanded line items for Invoice
@@ -1043,7 +1123,9 @@ SELECT typeName AS type, consigneeName AS consignee, count, line, item,
  unitprice, outstanding,
  (currentUnitPrice * outstanding) as lineTotal
 FROM LineItems
-WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Invoice')
+WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'),
+ GetIndividualEntity('Company Consignee'), 'Invoice')
+;
 ```
   type   |     consignee     | count | line | item  | unitprice | outstanding | linetotal 
 ---------|-------------------|-------|------|-------|-----------|-------------|-----------
@@ -1059,8 +1141,10 @@ SELECT CreateBill(
  GetIndividualEntity('Company Supplier'),
  GetIndividualEntity('Company Consignee'),
  'Receipt', -- Invoice type bill
- GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Invoice') -- Invoice as parent
-) FROM DUAL;
+ GetOutstandingBill(GetIndividualEntity('Company Supplier'),
+  GetIndividualEntity('Company Consignee'), 'Invoice') -- Invoice as parent
+) FROM DUAL
+;
 ```
 
 #### Add Bunny (all cargo) to Receipt
@@ -1068,12 +1152,14 @@ SELECT CreateBill(
 ```sql
 -- Move all cart line items (cargo) to Receipt
 SELECT MoveCargoToChild(
- GetOutstandingBill(GetIndividualEntity('Company Supplier'), GetIndividualEntity('Company Consignee'), 'Invoice'), -- Invoice as parent
+ GetOutstandingBill(GetIndividualEntity('Company Supplier'),
+  GetIndividualEntity('Company Consignee'), 'Invoice'), -- Invoice as parent
  NULL,   -- All cargo items
  NULL,   -- Default Job
  NULL,   -- Default Schedual
  'AR Payment' -- Accounting Book to used
-) FROM DUAL;
+) FROM DUAL
+;
 ```
 
 ### Show Accounts for this transaction
@@ -1227,7 +1313,8 @@ ORDER BY hops
 Add grandmother
 
 ```sql
-SELECT AddEdge(GetIndividualVertex(1), SetIndividualVertex(14, 'spouse')) FROM DUAL;
+SELECT AddEdge(GetIndividualVertex(1), SetIndividualVertex(14, 'spouse')) FROM DUAL
+;
 ```
 
 ```sql
