@@ -144,7 +144,7 @@ ORDER BY nameChange
 # E-mail
 
 Email addresses are split into their component parts using a stored
-procedure. The email address `Steve+NoCRUD@ADB.Net` is actually stored in
+procedure. The email address `Steve+NoCRUD@ADb.Net` is actually stored in
 the three Email table fields username, plus, host.
 
 ``` sql
@@ -154,7 +154,7 @@ SELECT username, plus, host FROM Email WHERE id = 2
 
  username |  plus  |  host   
 ----------|--------|---------
- Steve    | NoCRUD | ADB.Net
+ Steve    | NoCRUD | ADb.Net
 
 The VIEW EmailAddress combines the fields into a usable email address.
 
@@ -166,7 +166,7 @@ SELECT email, value FROM EmailAddress WHERE email IN (1,2)
 | email |         value         |
 |-------|-----------------------|
 |     1 | Steve+NoCRUD@Jazd.com |
-|     2 | Steve+NoCRUD@ADB.Net  |
+|     2 | Steve+NoCRUD@ADb.Net  |
 
 Assign an default email to a specific individual
 
@@ -411,10 +411,10 @@ The ListIndividual table is a series of entry and removal records for and named 
 
 Subscribe an Individual to 4 lists by email address
 ```sql
-SELECT ListSubscribeEmail('Clothing','Hats','Zippy@ADB.Net') FROM DUAL;
-SELECT ListSubscribeEmail('Clothing','Socks','Zippy@ADB.Net') FROM DUAL;
-SELECT ListSubscribeEmail('Job','Clown','Zippy@ADB.Net') FROM DUAL;
-SELECT ListSubscribeEmail('Job','Santa','Zippy@ADB.Net') FROM DUAL;
+SELECT ListSubscribeEmail('Clothing','Hats','Zippy@ADb.Net') FROM DUAL;
+SELECT ListSubscribeEmail('Clothing','Socks','Zippy@ADb.Net') FROM DUAL;
+SELECT ListSubscribeEmail('Job','Clown','Zippy@ADb.Net') FROM DUAL;
+SELECT ListSubscribeEmail('Job','Santa','Zippy@ADb.Net') FROM DUAL;
 ```
 
 Show lists this individual is now subscribed to
@@ -422,7 +422,7 @@ Show lists this individual is now subscribed to
 ```sql
 SELECT id, listNameValue AS listName, listSetValue AS listSet, send
 FROM List
-WHERE individual = GetIndividualEmail('Zippy@ADB.Net')
+WHERE individual = GetIndividualEmail('Zippy@ADb.Net')
 ;
 ```
 
@@ -436,7 +436,7 @@ WHERE individual = GetIndividualEmail('Zippy@ADB.Net')
 Unsubscribe from a list.
 
 ```sql
-SELECT ListUnSubscribe('Job', 'Clown',  GetIndividualEmail('Zippy@ADB.Net')) FROM DUAL
+SELECT ListUnSubscribe('Job', 'Clown',  GetIndividualEmail('Zippy@ADb.Net')) FROM DUAL
 ;
 ```
 
@@ -449,7 +449,7 @@ SELECT ListUnSubscribe('Job', 'Clown',  GetIndividualEmail('Zippy@ADB.Net')) FRO
 Unsubscribe from all lists by inserting the individual with id (List id) field set to null.
 
 ```sql
-INSERT INTO ListIndividual (individual) VALUES (GetIndividualEmail('Zippy@ADB.Net'))
+INSERT INTO ListIndividual (individual) VALUES (GetIndividualEmail('Zippy@ADb.Net'))
 ;
 ```
 
@@ -462,7 +462,7 @@ No longer on any list.
 Re-subscribe to a list
 
 ```sql
-SELECT ListSubscribeEmail('Job','Clown','Zippy@ADB.Net') FROM DUAL
+SELECT ListSubscribeEmail('Job','Clown','Zippy@ADb.Net') FROM DUAL
 ;
 ```
 
@@ -477,7 +477,7 @@ Set the unList field for the unsubscribe all lists entry.
 ```sql
 UPDATE ListIndividual SET unList = DATE(NOW())
 WHERE id IS NULL
- AND individual = GetIndividualEmail('Zippy@ADB.Net')
+ AND individual = GetIndividualEmail('Zippy@ADb.Net')
 ;
 ```
 
