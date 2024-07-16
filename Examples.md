@@ -280,7 +280,7 @@ SELECT GetFile('localhost', 'assets/text', 'myFile.txt') FROM DUAL
 Use this file path in an application query
 
 ```sql
-SELECT '/var/app' || file AS filePath
+SELECT '/var/app/' || file AS filePath
 FROM Path
 JOIN File ON File.path = Path.id
 WHERE Path.get = 'myFile.txt'
