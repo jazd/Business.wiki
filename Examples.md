@@ -553,6 +553,160 @@ Tables used for Periods and TimePeriod VIEWs ![List VIEW Tables](https://github.
 
 # Parts
 
+Parts can be individual things or assemblies of multiple parts.
+
+Each Part can be part of a hierarchy.  For example, the top of the hierarchy can be the kind of part,
+all the way down to a part version with a serial number.
+
+In this example, we have a Demo Printed Circuit Board called Alarm Demo version 1.0.0.  It has several discrete components.
+
+Let's start by creating the discrete components.
+
+```sql
+SELECT GetPart('Module');
+SELECT GetPartWithParent('Arduino Nano', 'v3.x', 'Module', 'Micro Controller');
+
+SELECT GetPart('Capacitor');
+SELECT GetPartWithParent('470pF', '50v', 'Capacitor', 'Ceramic Disc');
+SELECT GetPartWithParent('1uF', '50v', 'Capacitor', 'Ceramic Disc');
+SELECT GetPartWithParent('22uF', '450v', 'Capacitor', 'Electrolytic');
+
+SELECT GetPart('Schottky Diode');
+SELECT GetPartWithParent('SR250', '15', 'Schottky Diode', 'DO');
+
+SELECT GetPart('MOSFET');
+SELECT GetPartWithParent('IRF540NPBF', '220', 'MOSFET', 'TO');
+SELECT GetPartWithParent('2N7000', '92', 'MOSFET', 'TO');
+
+SELECT GetPart('Resistor');
+SELECT GetPartWithParent('33k', '1/4w', 'Resistor', 'Axial Lead');
+SELECT GetPartWithParent('1k', '1/4w', 'Resistor', 'Axial Lead');
+
+```
+
+After executing the above, the database Part table will have these entries
+```sql
+SELECT part, parent, name, version
+FROM Parts
+ORDER BY parent nulls first, part
+;
+```
+| part  | parent |      name      | version           |
+|-------|--------|----------------|-------------------|
+| 10000 |        | Module         |                   |
+| 10003 |        | Capacitor      |                   |
+| 10009 |        | Schottky Diode |                   |
+| 10012 |        | MOSFET         |                   |
+| 10016 |        | Resistor       |                   |
+| 10001 |  10000 | Module         | Micro Controller  |
+| 10002 |  10001 | Arduino Nano   | v3.x              |
+| 10004 |  10003 | Capacitor      | Ceramic Disc      |
+| 10007 |  10003 | Capacitor      | Electrolytic      |
+| 10005 |  10004 | 470pF          | 50v               |
+| 10006 |  10004 | 1uF            | 50v               |
+| 10008 |  10007 | 22uF           | 450v              |
+| 10010 |  10009 | Schottky Diode | DO                |
+| 10011 |  10010 | SR250          | 15                |
+| 10013 |  10012 | MOSFET         | TO                |
+| 10014 |  10013 | IRF540NPBF     | 220               |
+| 10015 |  10013 | 2N7000         | 92                |
+| 10017 |  10016 | Resistor       | Axial Lead        |
+| 10018 |  10017 | 33k            | 1/4w              |
+| 10019 |  10017 | 1k             | 1/4w              |
+
+Another way to list the parts
+```sql
+SELECT parent.name AS part,
+ parts.name,
+ parent.version || parts.version AS type
+FROM Parts, Parts AS Parent
+WHERE Parent.part = Parts.parent
+ AND Parent.version != ''
+ORDER BY Parent.name
+;
+```
+| part            |     name     |          type          |
+|-----------------|--------------|------------------------|
+| Capacitor       | 1uF          | Ceramic Disc 50v |
+| Capacitor       | 470pF        | Ceramic Disc 50v |
+| Capacitor       | 22uF         | Electrolytic 450v |
+| Module          | Arduino Nano | Micro Controller v3.x |
+| MOSFET          | 2N7000       | TO 92 |
+| MOSFET          | IRF540NPBF   | TO 220 |
+| Resistor        | 33k          | Axial Lead 1/4w |
+| Resistor        | 1k           | Axial Lead 1/4w |
+|  Schottky Diode | SR250        | DO 15 |
+
+Create an Assembly and add the parts to it
+```sql
+-- Assembly
+SELECT GetPart('PCB');
+SELECT GetPartWithParentVersion('Alarm', GetVersionName('Demo', '1', '0', '0'), 'PBC', GetVersionName('Demo'));
+-- Parts
+SELECT PutAssemblyPart(GetPart('Alarm', GetVersionName('Demo', '1', '0', '0')), GetPart('IRF540NPBF', GetVersionName('220')), 'Q1', NULL);
+SELECT PutAssemblyPart(GetPart('Alarm', GetVersionName('Demo', '1', '0', '0')), GetPart('2N7000', GetVersionName('92')), 'Q2', NULL);
+SELECT PutAssemblyPart(GetPart('Alarm', GetVersionName('Demo', '1', '0', '0')), GetPart('33k', GetVersionName('1/4w')), 'R9', NULL);
+SELECT PutAssemblyPart(GetPart('Alarm', GetVersionName('Demo', '1', '0', '0')), GetPart('1k', GetVersionName('1/4w')), 'R4', NULL);
+SELECT PutAssemblyPart(GetPart('Alarm', GetVersionName('Demo', '1', '0', '0')), GetPart('1k', GetVersionName('1/4w')), 'R7', NULL);
+SELECT PutAssemblyPart(GetPart('Alarm', GetVersionName('Demo', '1', '0', '0')), GetPart('470pF', GetVersionName('50v')), 'C1', NULL);
+SELECT PutAssemblyPart(GetPart('Alarm', GetVersionName('Demo', '1', '0', '0')), GetPart('22uF', GetVersionName('450v')), 'C2', NULL);
+SELECT PutAssemblyPart(GetPart('Alarm', GetVersionName('Demo', '1', '0', '0')), GetPart('1uF', GetVersionName('50v')), 'C3', NULL);
+SELECT PutAssemblyPart(GetPart('Alarm', GetVersionName('Demo', '1', '0', '0')), GetPart('1uF', GetVersionName('50v')), 'C5', NULL);
+SELECT PutAssemblyPart(GetPart('Alarm', GetVersionName('Demo', '1', '0', '0')), GetPart('1uF', GetVersionName('50v')), 'C6', NULL);
+SELECT PutAssemblyPart(GetPart('Alarm', GetVersionName('Demo', '1', '0', '0')), GetPart('SR250', GetVersionName('15')), 'D2', NULL);
+SELECT PutAssemblyPart(GetPart('Alarm', GetVersionName('Demo', '1', '0', '0')), GetPart('Arduino Nano', GetVersionName('v3.x')), 'A1', NULL);
+
+```
+
+Show the Assembly
+```sql
+SELECT parentname, name, version, versionname
+FROM Assemblies
+;
+```
+| parentname | name  | version | versionname |
+|------------|-------|---------|-------------|
+| PBC        | Alarm |   10013 | Demo 1.0.0|
+
+Show the parts for that Assembly
+```sql
+SELECT assemblyname, assemblyversionname, designator, partname, versionname
+FROM AssemblyParts
+ORDER BY designator
+;
+```
+| assemblyname | assemblyversionname | designator |   partname   | versionname |
+|--------------|---------------------|------------|--------------|-------------|
+| Alarm        | Demo 1.0.0          | A1         | Arduino Nano | v3.x |
+| Alarm        | Demo 1.0.0          | C1         | 470pF        | 50v |
+| Alarm        | Demo 1.0.0          | C2         | 22uF         | 450v |
+| Alarm        | Demo 1.0.0          | C3         | 1uF          | 50v |
+| Alarm        | Demo 1.0.0          | C5         | 1uF          | 50v |
+| Alarm        | Demo 1.0.0          | C6         | 1uF          | 50v |
+| Alarm        | Demo 1.0.0          | D2         | SR250        | 15 |
+| Alarm        | Demo 1.0.0          | Q1         | IRF540NPBF   | 220 |
+| Alarm        | Demo 1.0.0          | Q2         | 2N7000       | 92 |
+| Alarm        | Demo 1.0.0          | R4         | 1k           | 1/4w |
+| Alarm        | Demo 1.0.0          | R7         | 1k           | 1/4w |
+| Alarm        | Demo 1.0.0          | R9         | 33k          | 1/4w |
+
+Each assembled PCB, of a specific version can be inserted into the database for tracking.
+
+First assembled Alarm Demo 1.0.0 serial number 10001.
+```sql
+SELECT GetPartbySerial(GetPart('Alarm', GetVersionName('Demo', '1', '0', '0')), '10001')
+;
+```
+```sql
+SELECT name, version, serial FROM Parts WHERE part = GetPartbySerial(GetPart('Alarm', GetVersionName('Demo', '1', '0', '0')), '10001')
+;
+```
+| name  | version    | serial |
+|-------|------------|--------|
+| Alarm | Demo 1.0.0 | 10001|
+
+
+
 Tables used for Parts VIEW ![List VIEW Tables](https://github.com/jazd/Business/blob/master/diagrams/assemblies.png)
 
 # Accounting
