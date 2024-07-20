@@ -973,8 +973,8 @@ Tables used for Accounting ![List VIEW Tables](https://github.com/jazd/Business/
 ```sql
 -- Create bill of type wish list
 SELECT CreateBill(
- GetIndividualEntity('Company Supplier'),
- GetIndividualEntity('Company Consignee'),
+ GetIndividualEntity('Bunnies-R-Us'),
+ GetIndividualEntity('Toys for Tots'),
  'Wish' -- Wish list type bill
  )
 FROM DUAL
@@ -985,8 +985,8 @@ FROM DUAL
 ```sql
 -- Add 1 Stuffed Animal Bunny to Wish list
 SELECT AddCargo(
- GetOutstandingBill(GetIndividualEntity('Company Supplier'),
- GetIndividualEntity('Company Consignee'), 'Wish'), -- Wish List
+ GetOutstandingBill(GetIndividualEntity('Bunnies-R-Us'),
+ GetIndividualEntity('Toys for Tots'), 'Wish'), -- Wish List
  GetPart('Bunny'), -- Item
  1 -- Quantity
 ) FROM DUAL
@@ -997,24 +997,24 @@ Line items in Wish list
 ```sql
 SELECT typeName AS type, consigneeName AS consignee, count, line, item, outstanding
 FROM LineItems
-WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'),
- GetIndividualEntity('Company Consignee'), 'Wish')
+WHERE bill = GetOutstandingBill(GetIndividualEntity('Bunnies-R-Us'),
+ GetIndividualEntity('Toys for Tots'), 'Wish')
 ;
 ```
 | type |     consignee     | count | line | item  | outstanding |
 |------|-------------------|-------|------|-------|-------------|
-| Wish | Company Consignee |     1 |  100 | Bunny |           1 |
+| Wish | Toys for Tots |     1 |  100 | Bunny |           1 |
 
 
 ### Create Cart
 ```sql
 -- Create Cart as immediate child of Wish list
 SELECT CreateBill(
- GetIndividualEntity('Company Supplier'),
- GetIndividualEntity('Company Consignee'),
+ GetIndividualEntity('Bunnies-R-Us'),
+ GetIndividualEntity('Toys for Tots'),
  'Cart', -- Cart type bill
- GetOutstandingBill(GetIndividualEntity('Company Supplier'),
-  GetIndividualEntity('Company Consignee'), 'Wish') -- Wish List as parent
+ GetOutstandingBill(GetIndividualEntity('Bunnies-R-Us'),
+  GetIndividualEntity('Toys for Tots'), 'Wish') -- Wish List as parent
 ) FROM DUAL
 ;
 ```
@@ -1023,8 +1023,8 @@ SELECT CreateBill(
 ```sql
 -- Move all wish list line items (cargo) to Cart
 SELECT MoveCargoToChild(
- GetOutstandingBill(GetIndividualEntity('Company Supplier'),
- GetIndividualEntity('Company Consignee'), 'Wish'), -- Wish List
+ GetOutstandingBill(GetIndividualEntity('Bunnies-R-Us'),
+ GetIndividualEntity('Toys for Tots'), 'Wish'), -- Wish List
  NULL, -- All cargo items
  NULL
 ) FROM DUAL
@@ -1038,13 +1038,13 @@ Line items in Wish list
 ```sql
 SELECT typeName AS type, consigneeName AS consignee, count, line, item, outstanding
 FROM LineItems
-WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'),
- GetIndividualEntity('Company Consignee'), 'Wish')
+WHERE bill = GetOutstandingBill(GetIndividualEntity('Bunnies-R-Us'),
+ GetIndividualEntity('Toys for Tots'), 'Wish')
 ;
 ```
 | type |     consignee     | count | line | item  | outstanding |
 |------|-------------------|-------|------|-------|-------------|
-| Wish | Company Consignee |     1 |  100 | Bunny |           0 |
+| Wish | Toys for Tots |     1 |  100 | Bunny |           0 |
 
 Notice that outstanding is 0
 
@@ -1052,13 +1052,13 @@ Line items in Cart
 ```sql
 SELECT typeName AS type, consigneeName AS consignee, count, line, item, outstanding
 FROM LineItems
-WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'),
- GetIndividualEntity('Company Consignee'), 'Cart')
+WHERE bill = GetOutstandingBill(GetIndividualEntity('Bunnies-R-Us'),
+ GetIndividualEntity('Toys for Tots'), 'Cart')
 ;
 ```
 | type |     consignee     | count | line | item  | outstanding |
 |------|-------------------|-------|------|-------|-------------|
-| Cart | Company Consignee |     1 |  101 | Bunny |           1 |
+| Cart | Toys for Tots |     1 |  101 | Bunny |           1 |
 
 ### Create Quote
 
@@ -1066,8 +1066,8 @@ WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'),
 
 Default schedule for purchaser
 ```sql
--- Setup Default price schedule for Company Consignee.
-SELECT GetIndividualJobSchedule(GetIndividualEntity('Company Consignee'),
+-- Setup Default price schedule for Toys for Tots.
+SELECT GetIndividualJobSchedule(GetIndividualEntity('Toys for Tots'),
  GetJob('Default'), GetSchedule('Default'))
 ;
 ```
@@ -1081,7 +1081,7 @@ VALUES
 ;
 INSERT INTO AssemblyIndividualJobPrice (assembly, individualJob, price)
 VALUES (GetPart('Bunny'),
- GetIndividualJobSchedule(GetIndividualEntity('Company Consignee'),
+ GetIndividualJobSchedule(GetIndividualEntity('Toys for Tots'),
  GetJob('Default'), GetSchedule('Default')), 14.99)
 ;
 ```
@@ -1093,13 +1093,13 @@ VALUES (GetPart('Bunny'),
 SELECT typeName AS type, consigneeName AS consignee, count, line, item,
  currentUnitPrice, outstanding, (currentUnitPrice * outstanding) as lineTotal
 FROM LineItems
-WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'),
- GetIndividualEntity('Company Consignee'), 'Cart')
+WHERE bill = GetOutstandingBill(GetIndividualEntity('Bunnies-R-Us'),
+ GetIndividualEntity('Toys for Tots'), 'Cart')
 ;
 ```
  type |     consignee     | count | line | item  | currentunitprice | outstanding | linetotal 
 ------|-------------------|-------|------|-------|------------------|-------------|-----------
- Cart | Company Consignee |     1 |  101 | Bunny |            14.99 |           1 |     14.99
+ Cart | Toys for Tots |     1 |  101 | Bunny |            14.99 |           1 |     14.99
 
 
 #### Child Quote from Cart
@@ -1107,11 +1107,11 @@ WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'),
 ```sql
 -- Create Quote as immediate child of Cart
 SELECT CreateBill(
- GetIndividualEntity('Company Supplier'),
- GetIndividualEntity('Company Consignee'),
+ GetIndividualEntity('Bunnies-R-Us'),
+ GetIndividualEntity('Toys for Tots'),
  'Quote', -- Quote type bill
- GetOutstandingBill(GetIndividualEntity('Company Supplier'),
- GetIndividualEntity('Company Consignee'), 'Cart') -- Cart as parent
+ GetOutstandingBill(GetIndividualEntity('Bunnies-R-Us'),
+ GetIndividualEntity('Toys for Tots'), 'Cart') -- Cart as parent
 ) FROM DUAL
 ;
 ```
@@ -1123,11 +1123,11 @@ Fix quote prices by fixing IndividualJob in new cargo records
 ```sql
 -- Move all cart line items (cargo) to Quote
 SELECT MoveCargoToChild(
- GetOutstandingBill(GetIndividualEntity('Company Supplier'),
- GetIndividualEntity('Company Consignee'), 'Cart'), -- Cart as parent
+ GetOutstandingBill(GetIndividualEntity('Bunnies-R-Us'),
+ GetIndividualEntity('Toys for Tots'), 'Cart'), -- Cart as parent
  NULL, -- All cargo items
  NULL,
- GetIndividualJobSchedule(GetIndividualEntity('Company Consignee'),
+ GetIndividualJobSchedule(GetIndividualEntity('Toys for Tots'),
  GetJob('Default'), GetSchedule('Default'))
 ) FROM DUAL
 ;
@@ -1145,30 +1145,30 @@ SELECT typeName AS type,
  totalprice,
  outstanding
 FROM LineItems
-WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'),
- GetIndividualEntity('Company Consignee'), 'Quote')
+WHERE bill = GetOutstandingBill(GetIndividualEntity('Bunnies-R-Us'),
+ GetIndividualEntity('Toys for Tots'), 'Quote')
 ;
 ```
  type  |     consignee     | count | line | item  | currentunitprice | unitprice | totalprice | outstanding 
 -------|-------------------|-------|------|-------|------------------|-----------|------------|-------------
- Quote | Company Consignee |     1 |  102 | Bunny |            14.99 |     14.99 |      14.99 |           1
+ Quote | Toys for Tots |     1 |  102 | Bunny |            14.99 |     14.99 |      14.99 |           1
 
 
 
-Increase the current default price of the Bunny for 'Company Consignee'
+Increase the current default price of the Bunny for 'Toys for Tots'
 ```sql
 -- Stop current default IndividualJob price on Bunny
-UPDATE IndividualJob SET stop = NOW() WHERE individual = GetIndividualEntity('Company Consignee')
+UPDATE IndividualJob SET stop = NOW() WHERE individual = GetIndividualEntity('Toys for Tots')
 ;
 -- Get new IndividualJob
-SELECT GetIndividualJobSchedule(GetIndividualEntity('Company Consignee'),
+SELECT GetIndividualJobSchedule(GetIndividualEntity('Toys for Tots'),
  GetJob('Default'),
  GetSchedule('Default'))
 ;
 -- Insert new price
 INSERT INTO AssemblyIndividualJobPrice (assembly, individualJob, price)
 VALUES (GetPart('Bunny'),
- GetIndividualJobSchedule(GetIndividualEntity('Company Consignee'),
+ GetIndividualJobSchedule(GetIndividualEntity('Toys for Tots'),
  GetJob('Default'), GetSchedule('Default')), 23.44)
 ;
 ```
@@ -1185,13 +1185,13 @@ SELECT typeName AS type,
  totalprice,
  outstanding
 FROM LineItems
-WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'),
- GetIndividualEntity('Company Consignee'), 'Quote')
+WHERE bill = GetOutstandingBill(GetIndividualEntity('Bunnies-R-Us'),
+ GetIndividualEntity('Toys for Tots'), 'Quote')
 ;
 ```
  type  |     consignee     | count | line | item  | currentunitprice | unitprice | totalprice | outstanding 
 -------|-------------------|-------|------|-------|------------------|-----------|------------|-------------
- Quote | Company Consignee |     1 |  102 | Bunny |            23.44 |     14.99 |      14.99 |           1
+ Quote | Toys for Tots |     1 |  102 | Bunny |            23.44 |     14.99 |      14.99 |           1
 
 ### Create Order
 
@@ -1200,11 +1200,11 @@ WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'),
 ```sql
 -- Create Order as immediate child of Quote
 SELECT CreateBill(
- GetIndividualEntity('Company Supplier'),
- GetIndividualEntity('Company Consignee'),
+ GetIndividualEntity('Bunnies-R-Us'),
+ GetIndividualEntity('Toys for Tots'),
  'Order', -- Order type bill
- GetOutstandingBill(GetIndividualEntity('Company Supplier'),
- GetIndividualEntity('Company Consignee'), 'Quote') -- Quote as parent
+ GetOutstandingBill(GetIndividualEntity('Bunnies-R-Us'),
+ GetIndividualEntity('Toys for Tots'), 'Quote') -- Quote as parent
 ) FROM DUAL
 ;
 ```
@@ -1214,8 +1214,8 @@ SELECT CreateBill(
 ```sql
 -- Move all cart line items (cargo) to Order
 SELECT MoveCargoToChild(
- GetOutstandingBill(GetIndividualEntity('Company Supplier'),
-  GetIndividualEntity('Company Consignee'), 'Quote'), -- Quote as parent
+ GetOutstandingBill(GetIndividualEntity('Bunnies-R-Us'),
+  GetIndividualEntity('Toys for Tots'), 'Quote'), -- Quote as parent
  NULL,   -- All cargo items
  NULL,   -- Default Job
  NULL,   -- Default Schedual
@@ -1234,24 +1234,24 @@ SELECT typeName AS type, consigneeName AS consignee, count, line, item,
  unitprice, outstanding,
  (currentUnitPrice * outstanding) as lineTotal
 FROM LineItems
-WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'),
- GetIndividualEntity('Company Consignee'), 'Order')
+WHERE bill = GetOutstandingBill(GetIndividualEntity('Bunnies-R-Us'),
+ GetIndividualEntity('Toys for Tots'), 'Order')
 ;
 ```
  type  |     consignee     | count | line | item  | currentunitprice | unitprice | outstanding | linetotal 
 -------|-------------------|-------|------|-------|------------------|-----------|-------------|-----------
- Order | Company Consignee |     1 |  103 | Bunny |            23.44 |     14.99 |           1 |     23.44
+ Order | Toys for Tots |     1 |  103 | Bunny |            23.44 |     14.99 |           1 |     23.44
 
 ### Create Invoice
 
 ```sql
 -- Create Invoice as immediate child of Order
 SELECT CreateBill(
- GetIndividualEntity('Company Supplier'),
- GetIndividualEntity('Company Consignee'),
+ GetIndividualEntity('Bunnies-R-Us'),
+ GetIndividualEntity('Toys for Tots'),
  'Invoice', -- Invoice type bill
- GetOutstandingBill(GetIndividualEntity('Company Supplier'),
- GetIndividualEntity('Company Consignee'), 'Order') -- Order as parent
+ GetOutstandingBill(GetIndividualEntity('Bunnies-R-Us'),
+ GetIndividualEntity('Toys for Tots'), 'Order') -- Order as parent
 ) FROM DUAL
 ;
 ```
@@ -1261,8 +1261,8 @@ SELECT CreateBill(
 ```sql
 -- Move all cart line items (cargo) to Invoice
 SELECT MoveCargoToChild(
- GetOutstandingBill(GetIndividualEntity('Company Supplier'),
-  GetIndividualEntity('Company Consignee'), 'Order'), -- Order as parent
+ GetOutstandingBill(GetIndividualEntity('Bunnies-R-Us'),
+  GetIndividualEntity('Toys for Tots'), 'Order'), -- Order as parent
  NULL,   -- All cargo items
  NULL,   -- Default Job
  NULL    -- Default Schedual
@@ -1277,13 +1277,13 @@ SELECT typeName AS type, consigneeName AS consignee, count, line, item,
  unitprice, outstanding,
  (currentUnitPrice * outstanding) as lineTotal
 FROM LineItems
-WHERE bill = GetOutstandingBill(GetIndividualEntity('Company Supplier'),
- GetIndividualEntity('Company Consignee'), 'Invoice')
+WHERE bill = GetOutstandingBill(GetIndividualEntity('Bunnies-R-Us'),
+ GetIndividualEntity('Toys for Tots'), 'Invoice')
 ;
 ```
   type   |     consignee     | count | line | item  | unitprice | outstanding | linetotal 
 ---------|-------------------|-------|------|-------|-----------|-------------|-----------
- Invoice | Company Consignee |     1 |  104 | Bunny |     14.99 |           1 |     23.44
+ Invoice | Toys for Tots |     1 |  104 | Bunny |     14.99 |           1 |     23.44
 
 
 ### Create Payment
@@ -1292,22 +1292,22 @@ Payment receipt
 ```sql
 -- Create Receipt as immediate child of Invoice
 SELECT CreateBill(
- GetIndividualEntity('Company Supplier'),
- GetIndividualEntity('Company Consignee'),
+ GetIndividualEntity('Bunnies-R-Us'),
+ GetIndividualEntity('Toys for Tots'),
  'Receipt', -- Invoice type bill
- GetOutstandingBill(GetIndividualEntity('Company Supplier'),
-  GetIndividualEntity('Company Consignee'), 'Invoice') -- Invoice as parent
+ GetOutstandingBill(GetIndividualEntity('Bunnies-R-Us'),
+  GetIndividualEntity('Toys for Tots'), 'Invoice') -- Invoice as parent
 ) FROM DUAL
 ;
 ```
 
 #### Add Bunny (all cargo) to Receipt
-
+Toys for Tots has and account with Bunnies-R-Us, so purchase on credit (Accounts Receivable).
 ```sql
 -- Move all cart line items (cargo) to Receipt
 SELECT MoveCargoToChild(
- GetOutstandingBill(GetIndividualEntity('Company Supplier'),
-  GetIndividualEntity('Company Consignee'), 'Invoice'), -- Invoice as parent
+ GetOutstandingBill(GetIndividualEntity('Bunnies-R-Us'),
+  GetIndividualEntity('Toys for Tots'), 'Invoice'), -- Invoice as parent
  NULL,   -- All cargo items
  NULL,   -- Default Job
  NULL,   -- Default Schedual
