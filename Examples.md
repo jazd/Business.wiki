@@ -1356,6 +1356,39 @@ Tables used for Inventory ![List VIEW Tables](https://github.com/jazd/Business/b
 
 # Application Release
 
+A use of Application Release is to record a version and build of firmware that is written (embedded) into a serial numbered physical device.
+
+In the above [Parts](#parts) section, a physical device was defined and an assembled, tested and serial numbered
+unit was inserted into the database. Demo Alarm board version 1.0.0, serial number `10001`.
+```sql
+SELECT GetPartbySerial(GetPart('Alarm', GetVersionName('Demo', '1', '0', '0')), '10001')
+;
+```
+If every Demo Alarm board version 1.0.0 of any serial number gets embedded software called 'Alarm Embeded' version 0.0.3 build 42.
+
+```sql
+SELECT GetAssemblyApplicationRelease(
+ GetPart('Alarm', GetVersionName('Demo', '1', '0', '0')),
+ GetApplicationRelease(
+  GetApplication('Alarm Embedded'),
+  GetRelease(GetVersion('0','0','3'), '42')))
+;
+```
+```sql
+SELECT assemblyName,
+ assemblyVersion,
+ applicationName,
+ applicationVersionName,
+ buildName
+FROM AssemblyApplicationReleases
+;
+```
+
+| assemblyname | assemblyversion | applicationname | applicationversionname | buildname |
+|--------------|-----------------|-----------------|------------------------|-----------|
+| Alarm        | Demo 1.0.0      | Alarm Embedded  | 0.0.3                  | 42|
+
+
 # Web Sessions
 
 Tables used to recored Wed sessions  ![Web Sessions Tables](https://github.com/jazd/Business/blob/master/diagrams/web_session.png)
