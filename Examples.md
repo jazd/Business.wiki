@@ -1391,7 +1391,95 @@ FROM AssemblyApplicationReleases
 
 # Web Sessions
 
-Tables used to recored Wed sessions  ![Web Sessions Tables](https://github.com/jazd/Business/blob/master/diagrams/web_session.png)
+It is assumed that the Web server that gives an application access to the fields
+in NCSA Common Combined Log Format.
+
+The web logs can also be post-processed for historical analysis.
+
+Create Session
+
+* A client hits the server without a session token
+  * Parse Client(Browser) User-Agent string.
+  * Insert the parsed Client Agent string, referring URL and source IP address into an Anonymous Session.
+* Client requests to create a user
+  * Assign a session token to the anonymous session
+  * Client generates a valid password
+  * Create a user credential (account) associated with the new password
+  * Associate current session with new user credential
+
+**A client hits the server without a session token**
+Parse User-Agent string `Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/43.0.2357.130 Safari/537.36` for arguments to AnonymouseSession.
+```sql
+SELECT AnonymousSession('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/43.0.2357.130 Safari/537.36',
+ 'Chrome',
+ '43',
+ '0',
+ '2357',
+ '130',
+ 'Linux',
+ NULL,NULL,NULL,NULL,NULL,
+ 'Other',
+ 0,
+ 'www.ibm.com',
+ NULL,NULL,
+'107.77.97.52') FROM DUAL
+;
+```
+| anonymoussession |
+|------------------|
+|                1|
+
+The AnonymousSession result can be used by the application going forward for the client web session.
+AnonymousSession() should be called on every anonymous page load to keep session alive and track the client.
+
+**Associate the session id with a user**
+
+Assign a session token to the anonymous session id 1.
+```sql
+INSERT INTO SessionToken (session, token, initialized, timeout, items)
+SELECT 1,
+ 'BKrB9cYbZYcP1xKbKBOeXsAxDmoybyHn',
+ 1,
+ NULL, NULL
+;
+```
+No password generator entity or generator application release, so just store in the clear.
+```sql
+INSERT INTO password (provider, generator, value)
+VALUES (NULL, NULL, '0000')
+;
+```
+Assume Password.id is 1.
+
+Create a user credential (account) associated with the new password id 1.
+```sql
+INSERT INTO credential (username, password, culture)
+VALUES ('helmet', 1, 1033)
+;
+```
+Assume Credential.id is 1.
+
+Finally, associate current session.id 1 to credential.id 1.  Use the balance of the web session information.
+```sql
+SELECT SetSession('BKrB9cYbZYcP1xKbKBOeXsAxDmoybyHn', NULL, 1000, 1, 10, '107.77.97.52', NULL);
+```
+SetSession should be called on every page load to keep session alive and track the user and client.
+
+Report the initial anonymous page hit with the later association of the session to a user via a credential.
+
+```sql
+SELECT session, token, os, agent, credential, username
+FROM Sessions
+ORDER BY token, credential NULLS FIRST, touched
+;
+```
+| session | token                            |  os   | agent  | credential | username |
+|---------|----------------------------------|-------|--------|------------|----------|
+|       1 | BKrB9cYbZYcP1xKbKBOeXsAxDmoybyHn | Linux | Chrome |            | |
+|       1 | BKrB9cYbZYcP1xKbKBOeXsAxDmoybyHn | Linux | Chrome |          1 | helmet|
+
+
+Tables used to record Wed sessions  ![Web Sessions Tables](https://github.com/jazd/Business/blob/master/diagrams/web_session.png)
 
 # DAG
 [Directed Acyclic Graph](https://en.wikipedia.org/wiki/Directed_acyclic_graph)
