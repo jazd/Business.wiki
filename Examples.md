@@ -1490,7 +1490,7 @@ The implementation is based heavily on [A Model to Represent Directed Acyclic Gr
 
 ### Company Structure
 
-Will duplicate [figure 5](https://www.codeproject.com/Articles/22824/A-Model-to-Represent-Directed-Acyclic-Graphs-DAG-o#Figure5)
+Will duplicate [figure 5](https://www.codeproject.com/Articles/22824/A-Model-to-Represent-Directed-Acyclic-Graphs-DAG-o#Figure5) from a Kemal Erdogan codeproject article.
 
 ```sql
 SELECT AddEdgeName('HelpDesk', 'Admins');
