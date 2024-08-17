@@ -230,9 +230,9 @@ Tables used for Individual emails ![Individual Email Tables](https://github.com/
 
 URL Path table record for the Web page www.IBM.com
 
- id | protocol | secure |    host     | value | get 
-----|----------|--------|-------------|-------|-----
- 10 | http     |      0 | www.IBM.com |       |     
+| id | protocol | secure |    host     | value | get |
+|----|----------|--------|-------------|-------|-----|
+| 10 | http     |      0 | www.IBM.com |       |     |
 
 Path 10 record as a URL
 ```sql
@@ -426,12 +426,12 @@ WHERE individual = GetIndividualEmail('Zippy@ADb.Net')
 ;
 ```
 
-   id    | listname | listset | send 
----------|----------|---------|------
- 2000001 | Clothing | Hats    | to
- 2000002 | Clothing | Socks   | to
- 2000003 | Job      | Clown   | to
- 2000004 | Job      | Santa   | to
+|   id    | listname | listset | send |
+|---------|----------|---------|------|
+| 2000001 | Clothing | Hats    | to|
+| 2000002 | Clothing | Socks   | to|
+| 2000003 | Job      | Clown   | to|
+| 2000004 | Job      | Santa   | to|
 
 Unsubscribe from a list.
 
@@ -440,11 +440,11 @@ SELECT ListUnSubscribe('Job', 'Clown',  GetIndividualEmail('Zippy@ADb.Net')) FRO
 ;
 ```
 
-   id    | listname | listset | send 
----------|----------|---------|------
- 2000001 | Clothing | Hats    | to
- 2000002 | Clothing | Socks   | to
- 2000004 | Job      | Santa   | to
+|   id    | listname | listset | send |
+|---------|----------|---------|------|
+| 2000001 | Clothing | Hats    | to|
+| 2000002 | Clothing | Socks   | to|
+| 2000004 | Job      | Santa   | to|
 
 Unsubscribe from all lists by inserting the individual with id (List id) field set to null.
 
@@ -455,8 +455,8 @@ INSERT INTO ListIndividual (individual) VALUES (GetIndividualEmail('Zippy@ADb.Ne
 
 No longer on any list.
 
- id | listname | listset | send 
-----|----------|---------|------
+| id | listname | listset | send |
+|----|----------|---------|------|
 
 
 Re-subscribe to a list
@@ -468,8 +468,8 @@ SELECT ListSubscribeEmail('Job','Clown','Zippy@ADb.Net') FROM DUAL
 
 Still not on any list. An individual can still maintain their subscriptions, even if they no longer show up in the List view due to the un-subscribe from all flag is set.
 
- id | listname | listset | send 
-----|----------|---------|------
+| id | listname | listset | send |
+|----|----------|---------|------|
 
 
 Set the unList field for the unsubscribe all lists entry.
@@ -483,12 +483,12 @@ WHERE id IS NULL
 
 Back on all lists, even the list subscribed to when unsubscribed from all lists.
 
-   id    | listname | listset | send 
----------|----------|---------|------
- 2000001 | Clothing | Hats    | to
- 2000002 | Clothing | Socks   | to
- 2000004 | Job      | Santa   | to
- 2000003 | Job      | Clown   | to
+|   id    | listname | listset | send |
+|---------|----------|---------|------|
+| 2000001 | Clothing | Hats    | to|
+| 2000002 | Clothing | Socks   | to|
+| 2000004 | Job      | Santa   | to|
+| 2000003 | Job      | Clown   | to|
 
 
 Actual ListIndividual Table records
@@ -1003,7 +1003,7 @@ WHERE bill = GetOutstandingBill(GetIndividualEntity('Bunnies-R-Us'),
 ```
 | type |     consignee     | count | line | item  | outstanding |
 |------|-------------------|-------|------|-------|-------------|
-| Wish | Toys for Tots |     1 |  100 | Bunny |           1 |
+| Wish | Toys for Tots     |     1 |  100 | Bunny |           1 |
 
 
 ### Create Cart
@@ -1044,7 +1044,7 @@ WHERE bill = GetOutstandingBill(GetIndividualEntity('Bunnies-R-Us'),
 ```
 | type |     consignee     | count | line | item  | outstanding |
 |------|-------------------|-------|------|-------|-------------|
-| Wish | Toys for Tots |     1 |  100 | Bunny |           0 |
+| Wish | Toys for Tots     |     1 |  100 | Bunny |           0 |
 
 Notice that outstanding is 0
 
@@ -1058,7 +1058,7 @@ WHERE bill = GetOutstandingBill(GetIndividualEntity('Bunnies-R-Us'),
 ```
 | type |     consignee     | count | line | item  | outstanding |
 |------|-------------------|-------|------|-------|-------------|
-| Cart | Toys for Tots |     1 |  101 | Bunny |           1 |
+| Cart | Toys for Tots     |     1 |  101 | Bunny |           1 |
 
 ### Create Quote
 
@@ -1097,9 +1097,9 @@ WHERE bill = GetOutstandingBill(GetIndividualEntity('Bunnies-R-Us'),
  GetIndividualEntity('Toys for Tots'), 'Cart')
 ;
 ```
- type |     consignee     | count | line | item  | currentunitprice | outstanding | linetotal 
-------|-------------------|-------|------|-------|------------------|-------------|-----------
- Cart | Toys for Tots |     1 |  101 | Bunny |            14.99 |           1 |     14.99
+| type |     consignee     | count | line | item  | currentunitprice | outstanding | linetotal |
+|------|-------------------|-------|------|-------|------------------|-------------|-----------|
+| Cart | Toys for Tots     |     1 |  101 | Bunny |            14.99 |           1 |     14.99 |
 
 
 #### Child Quote from Cart
@@ -1149,9 +1149,9 @@ WHERE bill = GetOutstandingBill(GetIndividualEntity('Bunnies-R-Us'),
  GetIndividualEntity('Toys for Tots'), 'Quote')
 ;
 ```
- type  |     consignee     | count | line | item  | currentunitprice | unitprice | totalprice | outstanding 
--------|-------------------|-------|------|-------|------------------|-----------|------------|-------------
- Quote | Toys for Tots |     1 |  102 | Bunny |            14.99 |     14.99 |      14.99 |           1
+| type  |     consignee     | count | line | item  | currentunitprice | unitprice | totalprice | outstanding |
+|-------|-------------------|-------|------|-------|------------------|-----------|------------|-------------|
+| Quote | Toys for Tots     |     1 |  102 | Bunny |            14.99 |     14.99 |      14.99 |           1 |
 
 
 
@@ -1189,9 +1189,9 @@ WHERE bill = GetOutstandingBill(GetIndividualEntity('Bunnies-R-Us'),
  GetIndividualEntity('Toys for Tots'), 'Quote')
 ;
 ```
- type  |     consignee     | count | line | item  | currentunitprice | unitprice | totalprice | outstanding 
--------|-------------------|-------|------|-------|------------------|-----------|------------|-------------
- Quote | Toys for Tots |     1 |  102 | Bunny |            23.44 |     14.99 |      14.99 |           1
+| type  |     consignee     | count | line | item  | currentunitprice | unitprice | totalprice | outstanding |
+|-------|-------------------|-------|------|-------|------------------|-----------|------------|-------------|
+| Quote | Toys for Tots     |     1 |  102 | Bunny |            23.44 |     14.99 |      14.99 |           1 |
 
 ### Create Order
 
@@ -1238,9 +1238,9 @@ WHERE bill = GetOutstandingBill(GetIndividualEntity('Bunnies-R-Us'),
  GetIndividualEntity('Toys for Tots'), 'Order')
 ;
 ```
- type  |     consignee     | count | line | item  | currentunitprice | unitprice | outstanding | linetotal 
--------|-------------------|-------|------|-------|------------------|-----------|-------------|-----------
- Order | Toys for Tots |     1 |  103 | Bunny |            23.44 |     14.99 |           1 |     23.44
+| type  |     consignee     | count | line | item  | currentunitprice | unitprice | outstanding | linetotal |
+|-------|-------------------|-------|------|-------|------------------|-----------|-------------|-----------|
+| Order | Toys for Tots     |     1 |  103 | Bunny |            23.44 |     14.99 |           1 |     23.44 |
 
 ### Create Invoice
 
@@ -1281,9 +1281,9 @@ WHERE bill = GetOutstandingBill(GetIndividualEntity('Bunnies-R-Us'),
  GetIndividualEntity('Toys for Tots'), 'Invoice')
 ;
 ```
-  type   |     consignee     | count | line | item  | unitprice | outstanding | linetotal 
----------|-------------------|-------|------|-------|-----------|-------------|-----------
- Invoice | Toys for Tots |     1 |  104 | Bunny |     14.99 |           1 |     23.44
+|  type   |     consignee     | count | line | item  | unitprice | outstanding | linetotal |
+|---------|-------------------|-------|------|-------|-----------|-------------|-----------|
+| Invoice | Toys for Tots     |     1 |  104 | Bunny |     14.99 |           1 |     23.44 |
 
 
 ### Create Payment
@@ -1386,7 +1386,7 @@ FROM AssemblyApplicationReleases
 
 | assemblyname | assemblyversion | applicationname | applicationversionname | buildname |
 |--------------|-----------------|-----------------|------------------------|-----------|
-| Alarm        | Demo 1.0.0      | Alarm Embedded  | 0.0.3                  | 42|
+| Alarm        | Demo 1.0.0      | Alarm Embedded  | 0.0.3                  | 42        |
 
 
 # Web Sessions
@@ -1427,7 +1427,7 @@ SELECT AnonymousSession('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHT
 ```
 | anonymoussession |
 |------------------|
-|                1|
+|                1 |
 
 The AnonymousSession result can be used by the application going forward for the client web session.
 AnonymousSession() should be called on every anonymous page load to keep session alive and track the client.
