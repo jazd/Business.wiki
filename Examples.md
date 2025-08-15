@@ -1,5 +1,69 @@
 Simple Examples
 
+# Language
+## Words
+
+Words in the I8NWord VIEW default to en-US code 1033.
+
+Get a single word.
+
+```sql
+SELECT value
+FROM I8NWord
+WHERE id = 80000
+;
+```
+
+| value |
+|-------|
+| Cat   |
+
+Set session culture to fr-FR code 1036.
+```sql
+DELETE FROM inject_culture;
+INSERT INTO inject_culture values (1036)
+;
+```
+
+Run the exact query above again.
+
+```sql
+SELECT value
+FROM I8NWord
+WHERE id = 80000
+;
+```
+
+| value |
+|-------|
+| Chat  |
+
+Back to en-US default.
+
+```sql
+DELETE FROM inject_culture
+;
+```
+
+## Words Plural
+
+All the plural values for Cat in en-US(1033), fr-FR(1036) and pl-PL(1045).
+
+```sql
+SELECT culture, zero, singular, two, few, many
+FROM WordPlurals
+WHERE word = 80000
+ORDER BY culture
+;
+```
+
+| culture | zero  | singular |  two  |  few  | many  |
+|---------|-------|----------|-------|-------|-------|
+|    1033 | Cats  | Cat      | Cats  | Cats  | Cats  |
+|    1036 | Chat  | Chat     | Chats | Chats | Chats |
+|    1045 | Kotów | Kot      | Koty  | Koty  | Kotów |
+
+
 # Individuals
 ## People
 
