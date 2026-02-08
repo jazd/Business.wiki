@@ -776,9 +776,10 @@ Tables used for Parts VIEW ![List VIEW Tables](https://github.com/jazd/Business/
 # Accounting
 
 
-[Wikipedia Example](https://en.wikipedia.org/wiki/Debits_and_credits#Further_examples) of debits and credits.
-
 ## Book Entries
+This follows the [Wikipedia Example](https://en.wikipedia.org/wiki/Debits_and_credits#Further_examples) of debits and credits.
+
+`Book(<Book Name>, <Amount>)`
 
 ```sql
 SELECT Book('Rent',      100)   FROM DUAL;  -- A business pays rent with cash
@@ -792,7 +793,7 @@ Booked business is automatically entered into the proper Journals.
 
 ### Generated Journal Entries
 
-The table from [Wikipedia Debits and Credits Further examples](https://en.wikipedia.org/wiki/Debits_and_credits#Further_examples)
+The result matches the table from [Wikipedia Debits and Credits Further examples](https://en.wikipedia.org/wiki/Debits_and_credits#Further_examples) exactly.
 
 ```sql
 SELECT entry, account, type,
@@ -1020,6 +1021,98 @@ ORDER BY ledger,
 | Général | Revenu     |       |   1700 |
 | Général | Dépenses   |  5100 |        |
 | Général | Total      | 23350 |  23350 |
+
+
+## Post to General Journal
+
+This follows the example in [Grokipedia - Ledger Posting and Balancing](https://grokipedia.com/page/Double-entry_bookkeeping#ledger-posting-and-balancing).
+
+
+`Post(<Debit Account>, <Amount>, <Credit Account>, <Date>)`
+
+```sql
+SELECT Post('Cash',     10000, 'Capital', '01/01/2024') FROM DUAL;  -- Initial investment
+SELECT Post('Equipment', 2000, 'Cash',    '01/05/2024') FROM DUAL;  -- Equipment purchase
+SELECT Post('Cash',       500, 'Sales',   '01/10/2024') FROM DUAL;  -- Sales Receipt
+```
+
+Report the results of these General Journal postings as Cash account ledger (running balance format)
+
+```sql
+WITH cash_lines AS (
+ SELECT
+  to_char(Entry.created, 'Mon FMDD') AS date,
+  Sentence.value AS details,
+  CASE WHEN Entry.credit = false THEN Entry.amount::NUMERIC(19,0) ELSE NULL END AS debit,
+  CASE WHEN Entry.credit = true THEN Entry.amount::NUMERIC(19,0) ELSE NULL END AS credit,
+  ROW_NUMBER() OVER (ORDER BY Entry.created, Entry.entry) AS sequence
+ FROM JournalEntry AS Entry
+ JOIN JournalEntry AS Contra ON
+      Contra.journal = Entry.journal
+  AND Contra.entry = Entry.entry
+  AND Contra.credit != Entry.credit
+  AND Contra.id != Entry.id
+ JOIN AccountName ON AccountName.account = Contra.account
+ JOIN Sentence ON Sentence.id = AccountName.name
+  AND Sentence.culture = 1033
+ WHERE Entry.journal = 1
+  AND Entry.account = 100 -- Cash
+),
+running AS (
+ SELECT
+  date,
+  details,
+  debit,
+  credit,
+  sequence,
+  SUM(COALESCE(debit, 0) - COALESCE(credit, 0))
+   OVER (ORDER BY sequence ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS balance
+ FROM cash_lines
+),
+detail_rows AS (
+ SELECT
+  date,
+  details,
+  debit,
+  credit,
+  balance::NUMERIC(19,0) AS balance,
+  sequence,
+  1 AS sort_group
+ FROM running
+),
+totals AS (
+ SELECT
+  NULL::text AS date,
+  'Total' AS details,
+  SUM(debit)::NUMERIC(19,0) AS debit,
+  SUM(credit)::NUMERIC(19,0) AS credit,
+  NULL::NUMERIC(19,0)  AS balance,
+  NULL::bigint AS sequence,
+  2 AS sort_group
+ FROM detail_rows
+)
+SELECT
+ date,
+ details,
+ debit,
+ credit,
+ balance
+FROM (
+ SELECT * FROM detail_rows
+ UNION ALL
+ SELECT * FROM totals
+) AS report
+ORDER BY sort_group, sequence;
+```
+|  date  |  details  | debit | credit | balance |
+|--------|-----------|-------|--------|---------|
+| Jan 1  | Equity    | 10000 |        |   10000 |
+| Jan 5  | Equipment |       |   2000 |    8000 |
+| Jan 10 | Sales     |   500 |        |    8500 |
+|        | Total     | 10500 |   2000 |         |
+
+
+The result matches the **Cash account ledger** shown in [Grokipedia - Ledger Posting and Balancing](https://grokipedia.com/page/Double-entry_bookkeeping#ledger-posting-and-balancing) exactly.
 
 
 ## Accounting Table Diagram
