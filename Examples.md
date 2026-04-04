@@ -3,13 +3,13 @@ Simple Examples
 # Language
 ## Words
 
-Words in the I8NWord VIEW default to en-US code 1033.
+Words in the I18NWord VIEW default to en-US code 1033.
 
 Get a single word.
 
 ```sql
 SELECT value
-FROM I8NWord
+FROM I18NWord
 WHERE id = 80000
 ;
 ```
@@ -29,7 +29,7 @@ Run the exact query above again.
 
 ```sql
 SELECT value
-FROM I8NWord
+FROM I18NWord
 WHERE id = 80000
 ;
 ```
