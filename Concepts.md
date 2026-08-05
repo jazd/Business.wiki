@@ -7,7 +7,7 @@
 
 During the Alpha stage, the focus will be on [PostgreSQL](http://www.postgresql.org) and [Mono C#](http://www.mono-project.com).
 
-Other database servers that will be supported in the future include [NuoDB](http://www.nuodb.com), [DB2](http://www.ibm.com/software/data/db2), and [MySQL](http://www.mysql.com).  Future language support includes [Go](http://golang.org), C++, Python, and [PHP](http://php.net). Donations are gladly accepted.  Your contributions will get things moving faster :smile:.
+Other database servers that will be supported in the future include [DB2](http://www.ibm.com/software/data/db2), and [MySQL](http://www.mysql.com).  Future language support includes [Go](http://golang.org), C++, Python, and [PHP](http://php.net). Donations are gladly accepted.  Your contributions will get things moving faster :smile:.
 
 The [SQLFairy](http://sqlfairy.sourceforge.net) project provides the translations from the XML schema specification to the target SQL Server.
 
