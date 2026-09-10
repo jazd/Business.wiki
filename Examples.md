@@ -722,6 +722,13 @@ SELECT PutAssemblyPart(GetPart('Alarm', GetVersionName('Demo', '1', '0', '0')), 
 
 ```
 
+**`AssemblyParts`** lists rows with `AssemblyPart.stop IS NULL`.
+`PutAssemblyPart` does not insert a second identical active row. On the same designator,
+a different part or quantity sets `stop` on the prior active row and inserts a new row.
+`RemoveAssemblyPart(assembly, part, designator)` sets `stop` on matching active rows
+(`RemoveAssemblyPart(assembly)` for all active lines of that assembly).
+`Assemblies` lists assemblies that appear in `AssemblyPart` for any `stop` value.
+
 Show the Assembly
 ```sql
 SELECT parentname, name, version, versionname
@@ -1548,81 +1555,172 @@ FROM AssemblyApplicationReleases
 
 # Web Sessions
 
-It is assumed that the Web server that gives an application access to the fields
-in NCSA Common Combined Log Format.
+One join is used on every public host: a browser
+token becomes a SessionToken (site via SiteApplicationRelease), then Session,
+optional Credential, Individual, and email. Procedures write; views read.
+Do not add a per-site session or email-keyed tenant table.
 
-The web logs can also be post-processed for historical analysis.
+Site names, list names, and token types are Words (`varchar(25)`). DNS hosts
+belong on **Path.host** (up to 96 characters), not in a Word. Optional Path.port
+is set only when it is not 80 (insecure) or 443 (secure).
 
-Create Session
+Worked SQL: `Sample/SQL/Session/Client.sql`.
 
-* A client hits the server without a session token
-  * Parse Client(Browser) User-Agent string.
-  * Insert the parsed Client Agent string, referring URL and source IP address into an Anonymous Session.
-* Client requests to create a user
-  * Assign a session token to the anonymous session
-  * Client generates a valid password
-  * Create a user credential (account) associated with the new password
-  * Associate current session with new user credential
+## One product on one host
 
-**A client hits the server without a session token**
-Parse User-Agent string `Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/43.0.2357.130 Safari/537.36` for arguments to AnonymouseSession.
+Once per public site, before traffic:
+
+1. Site name: short label (usually the apex without `www.`), `GetWord`, then
+   find-or-insert `Site`.
+2. `GetApplication('Example')` and `GetApplicationRelease(application, NULL)`
+   until you seed a real Release.
+3. Find-or-insert **SiteApplicationRelease** (site, application release). That
+   integer is the site application release (`SAR`) passed to every `SetSession`.
+4. List name Word for the product (`Example`). List sets such as `Pro`,
+   `Terms`, and a product set (`Watch`, …) are created by `GetWord` on first
+   subscribe.
+
+Several products on one DNS apex each get their own Site and/or Application,
+SAR, and list name. Do not reuse another product's SAR. Cookie names are
+application-owned; Business stores only the token string.
+
+## Every request
+
+1. Read the cookie (or create an unguessable 32–128 character token and
+   Set-Cookie).
+2. Resolve client IP.
+3. Optional: `GetURL` / `GetPath` for the referring or request URL (include
+   `inPort` when it is not the default).
+4. `SetSession(token, SAR, agentString, credential, referring, ip, location [, start] [, type])`.
+   First hit: credential NULL, type `'session'` or NULL. Returns `session.id`.
+5. Call `SetSession` on each relevant request so `touched` moves.
+
+Anonymous browsers do not appear in `IndividualSessions` (no credential). They
+still have Session, SessionToken, and `Sessions` rows.
+
 ```sql
-SELECT AnonymousSession('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/43.0.2357.130 Safari/537.36',
- 'Chrome',
- '43',
- '0',
- '2357',
- '130',
- 'Linux',
- NULL,NULL,NULL,NULL,NULL,
- 'Other',
- 0,
- 'www.ibm.com',
- NULL,NULL,
-'107.77.97.52') FROM DUAL
+SELECT SetSession(
+ 'BKrB9cYbZYcP1xKbKBOeXsAxDmoybyHn',  -- token
+ 1,                                    -- SiteApplicationRelease
+ NULL,                                 -- agent string id
+ NULL,                                 -- credential
+ NULL,                                 -- referring Path
+ '107.77.97.52',                       -- client IP
+ NULL,                                 -- location
+ NULL,                                 -- start
+ 'session'                             -- token type
+);
+```
+
+Token types (Word): **session** (18, browser cookie; NULL type on old rows means
+this), **mail** (19, mailed restore link; leave timeout NULL), **trial** (20,
+time-limited; set `SessionToken.timeout` once to seconds from `created`).
+`SetSession` does not rewrite an existing token's type. Unique is
+`(token, SiteApplicationRelease)`. Do not reuse the same token string on two
+sites (`ClaimSession` looks up token without SAR).
+
+```sql
+SELECT individual, email, tokenType, site, siteName, credential
+FROM IndividualSessions
+WHERE token = 'BKrB9cYbZYcP1xKbKBOeXsAxDmoybyHn'
+ AND site = 1
+LIMIT 1
 ;
 ```
-| anonymoussession |
-|------------------|
-|                1 |
 
-The AnonymousSession result can be used by the application going forward for the client web session.
-AnonymousSession() should be called on every anonymous page load to keep session alive and track the client.
+`AnonymousSession(...)` is the older User-Agent parser path **without** a
+token. Prefer token plus `SetSession` for new sites. Use `AnonymousSession` when
+post-processing NCSA Combined logs or logging a hit before a cookie exists.
 
-**Associate the session id with a user**
+## Work before email
 
-Assign a session token to the anonymous session id 1.
+Hosts, webhooks, and drafts hang on **SessionPath** until the visitor types an
+email. Do not `CreateIndividual()` on the first anonymous page view.
+
 ```sql
-INSERT INTO SessionToken (session, token, initialized, timeout, items)
-SELECT 1,
- 'BKrB9cYbZYcP1xKbKBOeXsAxDmoybyHn',
- 1,
- NULL, NULL
+SELECT SetSessionPath(1, 'Home', 10);
+SELECT session, type, path, host, url
+FROM SessionPaths
+WHERE session = 1
+;
+SELECT session, value FROM SessionURL WHERE session = 1
 ;
 ```
-No password generator entity or generator application release, so just store in the clear.
+
+`StopSessionPath(session, type, path)` sets `stop` on that unstopped row only.
+Free caps are application logic: count unstopped rows; `Stop` extras instead of
+DELETE.
+
+## Claim by email
+
 ```sql
-INSERT INTO password (provider, generator, value)
-VALUES (NULL, NULL, '0000')
+SELECT ClaimSession(1, 'helmet@example.com');
+-- or
+SELECT ClaimSession('BKrB9cYbZYcP1xKbKBOeXsAxDmoybyHn', 'helmet@example.com');
+```
+
+`ClaimSession` finds or creates the individual and an unrevoked credential,
+calls `SetSession` on each token of that session (`IndividualSessionCreated`),
+and copies each unstopped SessionPath to IndividualPath (SessionPath rows stay).
+A second claim of the same email and session is a no-op. Then the **site**
+subscribes:
+
+```sql
+SELECT ListSubscribeEmail('Example', 'Watch', 'helmet@example.com');
+SELECT ListSubscribeEmail('Example', 'Terms', 'helmet@example.com');
+SELECT ListSubscribeEmail('Example', 'Pro', 'helmet@example.com');  -- paid
+SELECT ListUnSubscribe('Example', 'Pro', 1);                        -- cancel paid
+```
+
+Current members: view `List` (`unlist` IS NULL). History including stopped
+membership: **`SiteMembership`**. Paid vs free is list set `Pro` (or your set
+name), not a second subscriptions table.
+
+A username/password credential is still valid (`Password` + `Credential` +
+`SetSession` with that credential id). Email claim is the usual public-site
+path.
+
+Mail restore: mint a **new** token on the same SAR with type `'mail'` and the
+credential already set. On click, either adopt that token as the cookie, or
+`ClaimSession(existingBrowserToken, email)` so this anonymous session gains the
+credential. `/t/{token}` routes are application routes; Business only stores
+the token string.
+
+## Paths the person owns
+
+```sql
+SELECT SetIndividualPath(1, 'Home', 10);
+SELECT StopIndividualPath(1, 'Home', 10);
+
+SELECT individual, type, path, host, url
+FROM IndividualPaths
+WHERE individual = 1
+;
+SELECT * FROM IndividualPathHistory WHERE individual = 1
 ;
 ```
-Assume Password.id is 1.
 
-Create a user credential (account) associated with the new password id 1.
-```sql
-INSERT INTO credential (username, password, culture)
-VALUES ('helmet', 1, 1033)
-;
-```
-Assume Credential.id is 1.
+Type `'Home'` is Word 10. Product types (`Watch`, …) are created by `GetWord`
+on first `Set*Path`.
 
-Finally, associate current session.id 1 to credential.id 1.  Use the balance of the web session information.
-```sql
-SELECT SetSession('BKrB9cYbZYcP1xKbKBOeXsAxDmoybyHn', NULL, 1000, 1, 10, '107.77.97.52', NULL);
-```
-SetSession should be called on every page load to keep session alive and track the user and client.
+A secret for a URL uses **PathPassword**: insert `Password`, then
+`SetPathPassword(path, password)`. Rotate with `RevokePathPassword` and a new
+Password row. More than one unrevoked secret per path is allowed (overlap
+during rotation).
 
-Report the initial anonymous page hit with the later association of the session to a user via a credential.
+## Reports
+
+Filter in the `WHERE` (site name, list name). Do not bake a product into a new
+view.
+
+| View | What |
+|------|------|
+| **IndividualSessions** | Individual, session, token, tokenType, site, siteName, email, credential. Omits anonymous hits. |
+| **Sessions** | Hit log, including anonymous SessionCredential |
+| **SiteMembership** | individual, email, listNameValue, listSetValue, unlist, created |
+| **IndividualPaths** / **IndividualPathHistory** | Person-owned URLs |
+| **SessionPaths** / **SessionPathHistory** / **SessionURL** | Anonymous session URLs |
+| **List** | Current list members only |
 
 ```sql
 SELECT session, token, os, agent, credential, username
@@ -1633,10 +1731,22 @@ ORDER BY token, credential NULLS FIRST, touched
 | session | token                            |  os   | agent  | credential | username |
 |---------|----------------------------------|-------|--------|------------|----------|
 |       1 | BKrB9cYbZYcP1xKbKBOeXsAxDmoybyHn | Linux | Chrome |            | |
-|       1 | BKrB9cYbZYcP1xKbKBOeXsAxDmoybyHn | Linux | Chrome |          1 | helmet|
+|       1 | BKrB9cYbZYcP1xKbKBOeXsAxDmoybyHn | Linux | Chrome |          1 | helmet |
 
+```sql
+SELECT individual, individualName, session, token, tokenType, site, siteName, username
+FROM IndividualSessions
+WHERE individual = 1
+ORDER BY touched
+;
+```
 
-Tables used to record Wed sessions  ![Web Sessions Tables](https://github.com/jazd/Business/blob/master/diagrams/web_session.png)
+```sql
+SELECT GetURL(1, 'example.com', NULL, NULL);           -- https://example.com/
+SELECT GetURL(1, 'example.com', 'foo', NULL, 8443);    -- https://example.com:8443/foo
+```
+
+Tables used to record Web sessions  ![Web Sessions Tables](https://github.com/jazd/Business/blob/master/diagrams/web_session.png)
 
 # DAG
 [Directed Acyclic Graph](https://en.wikipedia.org/wiki/Directed_acyclic_graph)
