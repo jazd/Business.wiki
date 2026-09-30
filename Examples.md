@@ -911,6 +911,18 @@ ORDER BY ledger,
 | General | Expenses  |  5100 |        |
 | General | Total     | 23350 |  23350 |
 
+## Other seeded books
+
+The General Ledger seed also includes these books. They are separate from the Wikipedia totals above.
+
+```sql
+SELECT Book('Capital', 100) FROM DUAL;   -- Cash invested by the owner; credit Equity
+SELECT Book('Card Sale', 50) FROM DUAL;  -- Card sale deposited to Checking; credit Sales
+SELECT Book('Hosting', 25) FROM DUAL;    -- Hosting expense paid from Cash
+```
+
+`Post('Capital', ...)` names the Equity account. Equity is Capital in es-MX. The Capital book is a separate BookName.
+
 ## Using I18N feature for Accounting VIEWs
 
 The above accounting VIEW results using different cultures.
