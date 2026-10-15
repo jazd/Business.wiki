@@ -1572,7 +1572,7 @@ token becomes a SessionToken (site via SiteApplicationRelease), then Session,
 optional Credential, Individual, and email. Procedures write; views read.
 Do not add a per-site session or email-keyed tenant table.
 
-Site names, list names, and token types are Words (`varchar(25)`). DNS hosts
+List names are Words (`varchar(25)`). A site name is a sentence stored by `GetSite`. Token types `session`, `mail`, and `trial` are culture-null words. DNS hosts
 belong on **Path.host** (up to 96 characters), not in a Word. Optional Path.port
 is set only when it is not 80 (insecure) or 443 (secure).
 
@@ -1582,8 +1582,8 @@ Worked SQL: `Sample/SQL/Session/Client.sql`.
 
 Once per public site, before traffic:
 
-1. Site name: short label (usually the apex without `www.`), `GetWord`, then
-   find-or-insert `Site`.
+1. Site name: short label (usually the apex without `www.`). `GetSite` stores
+   that sentence and find-or-inserts `Site`.
 2. `GetApplication('Example')` and `GetApplicationRelease(application, NULL)`
    until you seed a real Release.
 3. Find-or-insert **SiteApplicationRelease** (site, application release). That
@@ -1624,7 +1624,7 @@ SELECT SetSession(
 );
 ```
 
-Token types (Word): **session** (18, browser cookie; NULL type on old rows means
+Token types (culture-null words, stored by `GetIdentifier`): **session** (18, browser cookie; NULL type on old rows means
 this), **mail** (19, mailed restore link; leave timeout NULL), **trial** (20,
 time-limited; set `SessionToken.timeout` once to seconds from `created`).
 `SetSession` does not rewrite an existing token's type. Unique is
